@@ -1,11 +1,11 @@
-﻿using TiendaFunko.Shared.Dtos.Funkos;
+using TiendaFunko.Shared.Dtos.Funkos;
 using TiendaFunko.Shared.Models;
 
 namespace TiendaFunko.Shared.Mappers;
 
 public static class FunkoMapper {
     
-    private const string DefaultImage = "/uploads/images/default-funko.jpg";
+    private const string DefaultImage = "/images/default-image.jpg";
 
     // model -> resposedto
     public static ResponseFunkoDto ToResponseDto(this Funko funko, Proveedor proveedor) { 

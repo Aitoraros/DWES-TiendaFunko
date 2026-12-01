@@ -1,0 +1,56 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+@if (Model.Funkos.Count == 0)
+{
+    <p class="vacio">Todavía no hay funkos en el catálogo.</p>
+}
+else
+{
+    <table class="tabla" data-testid="tabla-productos">
+        <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var funko in Model.Funkos)
+        {
+            <tr data-testid="fila-producto">
+                <td>
+                    <img src="@funko.Imagen" alt="@funko.Nombre" class="funko-imagen" />
+                </td>
+                <td>
+                    <strong>@funko.Nombre</strong>
+                </td>
+                <td>@funko.ResponseCategoria.Nombre</td>
+                @* ToString("N2") con la cultura de la app pinta 1.299,00 € en español. *@
+                <td class="precio">@funko.Precio.ToString("N2") €</td>
+                <td class="stock">@funko.Stock</td>
+                <td>
+                    @* Enlaces de edición: el Id viaja como segmento de la ruta de la página. *@
+                    <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id">Editar</a>
+
+                    @* El formulario de borrado va en un POST con token anti-forgery.
+                       Un enlace <a href> dispara un GET, y un GET no debe borrar nada. *@
+                    <form asp-page="/Funkos/Index" asp-page-handler="Eliminar" asp-route-id="@funko.Id"
+                          method="post" class="formulario-inline"
+                          onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
+                        <button type="submit" class="boton boton--peligro" data-testid="boton-eliminar">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
