@@ -6,6 +6,7 @@
 
     <ItemGroup>
         <PackageReference Include="CSharpFunctionalExtensions" />
+        <PackageReference Include="FluentAssertions" />
         <PackageReference Include="MailKit" />
         <PackageReference Include="FluentValidation.AspNetCore" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" />

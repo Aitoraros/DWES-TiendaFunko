@@ -1,33 +1,33 @@
 <Project>
-    <PropertyGroup>
-        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    </PropertyGroup>
-
-    <ItemGroup>
-       
-        <PackageVersion Include="CSharpFunctionalExtensions" Version="3.7.0" />
-        <PackageVersion Include="FluentValidation.AspNetCore" Version="11.3.1" />
-        <PackageVersion Include="HotChocolate.AspNetCore" Version="16.7.5" />
-        <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.7.5" />
-        <PackageVersion Include="HotChocolate.Data" Version="16.7.5" />
-        <PackageVersion Include="MailKit" Version="5.0.0" />
-        <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.11" />
-        <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
-        <PackageVersion Include="MongoDB.Driver" Version="3.13.0" />
-        <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="10.0.4" />
-        <PackageVersion Include="Npgsql" Version="10.0.3" />
-        <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
-        <PackageVersion Include="Refit" Version="16.4.0" />
-        <PackageVersion Include="Refit.HttpClientFactory" Version="16.4.0" />
-        <PackageVersion Include="Refit.Reflection" Version="16.4.0" />
-        <PackageVersion Include="Serilog" Version="4.4.0" />
-        <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
-
-        <!-- test -->
-        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
-        <PackageVersion Include="NUnit" Version="4.3.2" />
-        <PackageVersion Include="NUnit.Analyzers" Version="4.7.0" />
-        <PackageVersion Include="NUnit3TestAdapter" Version="5.0.0" />
-        <PackageVersion Include="coverlet.collector" Version="6.0.4" />
-    </ItemGroup>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="CSharpFunctionalExtensions" Version="3.7.0" />
+    <PackageVersion Include="FluentAssertions" Version="8.11.0" />
+    <PackageVersion Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.7.5" />
+    <PackageVersion Include="HotChocolate.AspNetCore.Authorization" Version="16.7.5" />
+    <PackageVersion Include="HotChocolate.Data" Version="16.7.5" />
+    <PackageVersion Include="MailKit" Version="5.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.11" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
+    <PackageVersion Include="MongoDB.Driver" Version="3.13.0" />
+    <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="10.0.4" />
+    <PackageVersion Include="Npgsql" Version="10.0.3" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageVersion Include="Refit" Version="16.4.0" />
+    <PackageVersion Include="Refit.HttpClientFactory" Version="16.4.0" />
+    <PackageVersion Include="Refit.Reflection" Version="16.4.0" />
+    <PackageVersion Include="Serilog" Version="4.4.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <!-- test -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
+    <PackageVersion Include="NUnit" Version="4.3.2" />
+    <PackageVersion Include="NUnit.Analyzers" Version="4.7.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="5.0.0" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.3.0" />
+    <PackageVersion Include="Testcontainers.MongoDb" Version="4.3.0" />
+  </ItemGroup>
 </Project>
