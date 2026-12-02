@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 using TiendaFunko.Shared.Configuration;
@@ -48,6 +48,24 @@ public class MemoryCacheServiceTest {
         // assert
         (await _service.ExistsAsync("clave:1")).Should().BeFalse();
         (await _service.GetAsync<string>("clave:1")).Should().BeNull();
+    }
+
+    [Test]
+    public async Task GetOrSetAsync_ClaveYaExiste_DevuelveCacheSinEjecutarFactory() {
+        // arrange
+        await _service.SetAsync("clave:existente", "valor-cacheado");
+        var factoryLlamada = false;
+        Task<string> Factory() {
+            factoryLlamada = true;
+            return Task.FromResult("generado");
+        }
+
+        // act
+        var resultado = await _service.GetOrSetAsync("clave:existente", Factory);
+
+        // assert
+        resultado.Should().Be("valor-cacheado");
+        factoryLlamada.Should().BeFalse();
     }
 
     [Test]

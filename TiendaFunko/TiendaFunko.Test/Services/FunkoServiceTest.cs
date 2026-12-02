@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -332,6 +332,109 @@ public class FunkoServiceTest {
 
             // act
             var resultado = await _service.UpdateAsync(99, dto);
+
+            // assert
+            resultado.IsFailure.Should().BeTrue();
+            _cache.Verify(c => c.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Test]
+        public async Task GetByNameAsync_FunkoNoExiste_DevuelveFailureNotFound() {
+            // arrange
+            _funkoRepo.Setup(r => r.GetByNameAsync("Desconocido")).ReturnsAsync((Funko?)null);
+
+            // act
+            var resultado = await _service.GetByNameAsync("Desconocido");
+
+            // assert
+            resultado.IsFailure.Should().BeTrue();
+            _proveedorRepo.Verify(r => r.GetByIdAsync(It.IsAny<string>()), Times.Never);
+        }
+
+        [Test]
+        public async Task GetByNameAsync_ProveedorNoExiste_DevuelveFailure() {
+            // arrange
+            _funkoRepo.Setup(r => r.GetByNameAsync("Luffy")).ReturnsAsync(CrearFunko(1, "Luffy"));
+            _proveedorRepo.Setup(r => r.GetByIdAsync(ProveedorId)).ReturnsAsync((Proveedor?)null);
+
+            // act
+            var resultado = await _service.GetByNameAsync("Luffy");
+
+            // assert
+            resultado.IsFailure.Should().BeTrue();
+        }
+
+        [Test]
+        public async Task UpdateAsync_ValidacionFalla_DevuelveFailureSinTocarRepositorios() {
+            // arrange
+            var dto = new UpdateFunkoDto("", -5m, -1, CategoriaId, ProveedorId, null);
+            var fallos = new ValidationResult([new ValidationFailure("Nombre", "El nombre es obligatorio")]);
+
+            _updateValidator.Setup(v => v.ValidateAsync(dto, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(fallos);
+
+            // act
+            var resultado = await _service.UpdateAsync(1, dto);
+
+            // assert
+            resultado.IsFailure.Should().BeTrue();
+            resultado.Error.Message.Should().Contain("El nombre es obligatorio");
+            _funkoRepo.Verify(r => r.GetByIdAsync(It.IsAny<long>()), Times.Never);
+            _cache.Verify(c => c.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Test]
+        public async Task UpdateAsync_CategoriaNoExiste_DevuelveFailureSinActualizarNiInvalidarCache() {
+            // arrange
+            var dto = new UpdateFunkoDto("Luffy Gear 5", 29.99m, 3, "NoExiste", ProveedorId, null);
+            _updateValidator.Setup(v => v.ValidateAsync(dto, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ValidationResult());
+            _funkoRepo.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(CrearFunko(1));
+            _categoriaRepo.Setup(r => r.GetByIdAsync("NoExiste")).ReturnsAsync((Categoria?)null);
+
+            // act
+            var resultado = await _service.UpdateAsync(1, dto);
+
+            // assert
+            resultado.IsFailure.Should().BeTrue();
+            _funkoRepo.Verify(r => r.UpdateAsync(It.IsAny<Funko>()), Times.Never);
+            _cache.Verify(c => c.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [TestCase(true, TestName = "UpdateAsync_ProveedorBorrado_DevuelveFailure")]
+        [TestCase(false, TestName = "UpdateAsync_ProveedorNull_DevuelveFailure")]
+        public async Task UpdateAsync_ProveedorNoDisponible_DevuelveFailure(bool borrado) {
+            // arrange
+            var dto = new UpdateFunkoDto("Luffy Gear 5", 29.99m, 3, CategoriaId, ProveedorId, null);
+            _updateValidator.Setup(v => v.ValidateAsync(dto, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ValidationResult());
+            _funkoRepo.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(CrearFunko(1));
+            _categoriaRepo.Setup(r => r.GetByIdAsync(CategoriaId)).ReturnsAsync(CrearCategoria());
+            _proveedorRepo.Setup(r => r.GetByIdAsync(ProveedorId))
+                .ReturnsAsync(borrado ? CrearProveedor(isDeleted: true) : null);
+
+            // act
+            var resultado = await _service.UpdateAsync(1, dto);
+
+            // assert
+            resultado.IsFailure.Should().BeTrue();
+            _funkoRepo.Verify(r => r.UpdateAsync(It.IsAny<Funko>()), Times.Never);
+            _cache.Verify(c => c.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Test]
+        public async Task UpdateAsync_ActualizadoNull_DevuelveFailureSinInvalidarCache() {
+            // arrange
+            var dto = new UpdateFunkoDto("Luffy Gear 5", 29.99m, 3, CategoriaId, ProveedorId, null);
+            _updateValidator.Setup(v => v.ValidateAsync(dto, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ValidationResult());
+            _funkoRepo.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(CrearFunko(1));
+            _categoriaRepo.Setup(r => r.GetByIdAsync(CategoriaId)).ReturnsAsync(CrearCategoria());
+            _proveedorRepo.Setup(r => r.GetByIdAsync(ProveedorId)).ReturnsAsync(CrearProveedor());
+            _funkoRepo.Setup(r => r.UpdateAsync(It.IsAny<Funko>())).ReturnsAsync((Funko?)null);
+
+            // act
+            var resultado = await _service.UpdateAsync(1, dto);
 
             // assert
             resultado.IsFailure.Should().BeTrue();
