@@ -118,6 +118,10 @@ body {
   color: #fff !important;
 }
 
+.texto-blanco {
+  color: white;
+}
+
 .funko-navbar .nav-link:hover,
 .funko-navbar .nav-link:focus {
   color: #d9d2f0 !important;
