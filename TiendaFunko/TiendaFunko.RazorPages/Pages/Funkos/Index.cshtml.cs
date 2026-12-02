@@ -14,6 +14,9 @@ public class IndexModel(IFunkoService service) : PageModel {
     [BindProperty(SupportsGet = true)]
     public string? Categoria { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string? Busqueda { get; set; }
+
     public async Task OnGetAsync()
     {
         var result = await service.GetAllAsync();
@@ -26,6 +29,13 @@ public class IndexModel(IFunkoService service) : PageModel {
                 .ToList();
 
             CategoriaNombre = funkos.FirstOrDefault()?.ResponseCategoria.Nombre ?? Categoria;
+        }
+
+        if (!string.IsNullOrWhiteSpace(Busqueda))
+        {
+            funkos = funkos
+                .Where(f => f.Nombre.Contains(Busqueda.Trim(), StringComparison.OrdinalIgnoreCase))
+                .ToList();
         }
 
         Funkos = funkos;

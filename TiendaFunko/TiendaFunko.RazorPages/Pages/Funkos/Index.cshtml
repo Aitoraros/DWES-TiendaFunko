@@ -18,6 +18,20 @@
         </p>
     </div>
 
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+        <form method="get" class="d-flex gap-2">
+            @if (!string.IsNullOrEmpty(Model.Categoria))
+            {
+                <input type="hidden" name="Categoria" value="@Model.Categoria" />
+            }
+            <input type="search" name="Busqueda" value="@Model.Busqueda"
+                   class="form-control" style="max-width: 320px;"
+                   placeholder="Buscar por nombre..." />
+            <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        </form>
+        <a asp-page="/Funkos/Crear" class="btn btn-success">+ Crear</a>
+    </div>
+
     @if (Model.Funkos.Count == 0)
     {
         <div class="funko-vacio text-center py-5" data-testid="tabla-productos">
