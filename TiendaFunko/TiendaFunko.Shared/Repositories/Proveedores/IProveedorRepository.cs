@@ -1,4 +1,4 @@
-﻿using TiendaFunko.Shared.Models;
+using TiendaFunko.Shared.Models;
 
 namespace TiendaFunko.Shared.Repositories.Proveedores;
 
@@ -6,5 +6,6 @@ namespace TiendaFunko.Shared.Repositories.Proveedores;
 /// interfaz para proveedor repository
 /// </summary>
 public interface IProveedorRepository {
+    Task<IReadOnlyList<Proveedor>> GetAllAsync();
     Task<Proveedor?> GetByIdAsync(string id);
 }

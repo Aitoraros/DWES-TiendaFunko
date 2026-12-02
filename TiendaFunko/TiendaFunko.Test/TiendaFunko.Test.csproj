@@ -20,7 +20,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\TiendaFunko.Shared\TiendaFunko.Shared.csproj" />
-        <ProjectReference Include="..\TiendaFunko.Mvc\TiendaFunko.Mvc.csproj" />
         <ProjectReference Include="..\TiendaFunko.RazorPages\TiendaFunko.RazorPages.csproj" />
     </ItemGroup>
 
