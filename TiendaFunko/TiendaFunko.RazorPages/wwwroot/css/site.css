@@ -19,6 +19,7 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: #38217e;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -37,4 +38,104 @@ body {
   border-radius: 6px;
   margin-right: 10px;
   vertical-align: middle;
+}
+
+.funko-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.funko-titulo {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: white;
+}
+
+.funko-num {
+  color: white;
+}
+
+.funko-card {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.funko-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.funko-card-img-wrapper {
+  height: 200px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.funko-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.funko-card-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 2.5em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.funko-card-precio {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1b6ec2;
+  margin-right: 8px;
+}
+
+.funko-vacio-icono {
+  font-size: 3rem;
+}
+
+.funko-card .card-footer form {
+  margin: 0;
+}
+
+.funko-navbar {
+  background-color: #1c0c4f !important;
+}
+
+.funko-navbar .navbar-brand,
+.funko-navbar .nav-link {
+  color: #fff !important;
+}
+
+.funko-navbar .nav-link:hover,
+.funko-navbar .nav-link:focus {
+  color: #d9d2f0 !important;
+}
+
+.funko-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.funko-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.funko-footer {
+  background-color: #38217e;
+  color: #fff;
+}
+
+.funko-footer a {
+  color: #fff;
 }

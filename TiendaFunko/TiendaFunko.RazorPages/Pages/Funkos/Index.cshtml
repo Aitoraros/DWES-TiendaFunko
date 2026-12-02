@@ -1,56 +1,73 @@
-@page
+@page "/funkos"
 @model IndexModel
 @{
-    ViewData["Title"] = "Página Inicial";
+    ViewData["Title"] = "Catálogo de Funkos";
 }
 
-@if (Model.Funkos.Count == 0)
-{
-    <p class="vacio">Todavía no hay funkos en el catálogo.</p>
-}
-else
-{
-    <table class="tabla" data-testid="tabla-productos">
-        <thead>
-        <tr>
-            <th>Imagen</th>
-            <th>Producto</th>
-            <th>Categoría</th>
-            <th>Precio</th>
-            <th>Stock</th>
-            <th>Acciones</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach (var funko in Model.Funkos)
-        {
-            <tr data-testid="fila-producto">
-                <td>
-                    <img src="@funko.Imagen" alt="@funko.Nombre" class="funko-imagen" />
-                </td>
-                <td>
-                    <strong>@funko.Nombre</strong>
-                </td>
-                <td>@funko.ResponseCategoria.Nombre</td>
-                @* ToString("N2") con la cultura de la app pinta 1.299,00 € en español. *@
-                <td class="precio">@funko.Precio.ToString("N2") €</td>
-                <td class="stock">@funko.Stock</td>
-                <td>
-                    @* Enlaces de edición: el Id viaja como segmento de la ruta de la página. *@
-                    <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id">Editar</a>
+<div class="funko-page">
+    <div class="funko-header text-center mb-4">
+        <h1 class="funko-titulo">Catálogo de Funkos</h1>
+        <p class="funko-num">
+            @if (!string.IsNullOrEmpty(Model.CategoriaNombre))
+            {
+                <span>📁 @Model.CategoriaNombre — </span>
+            }
+            @(Model.Funkos.Count == 0
+                ? "Todavía no hay funkos en el catálogo."
+                : $"{Model.Funkos.Count} producto(s) disponible(s)")
+        </p>
+    </div>
 
-                    @* El formulario de borrado va en un POST con token anti-forgery.
-                       Un enlace <a href> dispara un GET, y un GET no debe borrar nada. *@
-                    <form asp-page="/Funkos/Index" asp-page-handler="Eliminar" asp-route-id="@funko.Id"
-                          method="post" class="formulario-inline"
-                          onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
-                        <button type="submit" class="boton boton--peligro" data-testid="boton-eliminar">
-                            Eliminar
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-}
+    @if (Model.Funkos.Count == 0)
+    {
+        <div class="funko-vacio text-center py-5" data-testid="tabla-productos">
+            <div class="funko-vacio-icono">📦</div>
+            <p class="text-muted mt-3 mb-0">Todavía no hay funkos en el catálogo.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 justify-content-center"
+             data-testid="tabla-productos">
+            @foreach (var funko in Model.Funkos)
+            {
+                <div class="col d-flex" data-testid="fila-producto">
+                    <div class="card funko-card w-100">
+                        <div class="funko-card-img-wrapper">
+                            <img src="@funko.Imagen" alt="@funko.Nombre" class="funko-card-img" loading="lazy" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title funko-card-titulo">@funko.Nombre</h5>
+                            <span class="badge text-bg-secondary align-self-start mb-2">
+                                @funko.ResponseCategoria.Nombre
+                            </span>
+                            <div class="mt-auto">
+                                @* ToString("N2") con la cultura de la app pinta 1.299,00 € en español. *@
+                                <span class="funko-card-precio">@funko.Precio.ToString("N2") €</span>
+                                <span class="badge @(funko.Stock > 0 ? "text-bg-success" : "text-bg-danger")">
+                                    @(funko.Stock > 0 ? $"Stock: {funko.Stock}" : "Sin stock")
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 d-flex gap-2">
+                            @* Enlaces de edición: el Id viaja como segmento de la ruta de la página. *@
+                            <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id"
+                               class="btn btn-primary btn-sm flex-fill">Editar</a>
+
+                            @* El formulario de borrado va en un POST con token anti-forgery.
+                               Un enlace <a href> dispara un GET, y un GET no debe borrar nada. *@
+                            <form asp-page="/Funkos/Index" asp-page-handler="Eliminar" asp-route-id="@funko.Id"
+                                  method="post" class="flex-fill"
+                                  onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm w-100"
+                                        data-testid="boton-eliminar">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,4 +1,4 @@
-﻿using TiendaFunko.Shared.Models;
+using TiendaFunko.Shared.Models;
 
 namespace TiendaFunko.Shared.Repositories.Categorias;
 
@@ -7,4 +7,5 @@ namespace TiendaFunko.Shared.Repositories.Categorias;
 /// </summary>
 public interface ICategoriaRepository {
     Task<Categoria?> GetByIdAsync(string id);
+    Task<IReadOnlyList<Categoria>> GetAllAsync();
 }
