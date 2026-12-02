@@ -1,0 +1,26 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/funko"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Funko de prueba",
+        "precio": 15.99,
+        "stock": 10,
+        "categoria_id": "CatDefault1",
+        "proveedor_id": "672f1a8b3c9d4e5f6a7b8c9d"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

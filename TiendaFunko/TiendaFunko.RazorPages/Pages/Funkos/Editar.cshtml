@@ -1,0 +1,83 @@
+@page "/funkos/editar/{id:long}"
+@model EditarModel
+@{
+    ViewData["Title"] = "Editar Funko";
+}
+
+<div class="funko-page">
+    <div class="funko-header text-center mb-4">
+        <h1 class="funko-titulo">Editar Funko</h1>
+        <p class="funko-num">Modifica los datos del producto seleccionado.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label">Nombre</label>
+                            <input asp-for="Nombre" class="form-control" maxlength="100" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Precio" class="form-label">Precio (€)</label>
+                                <input asp-for="Precio" class="form-control" type="number" step="0.01" min="0.01" />
+                                <span asp-validation-for="Precio" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Stock" class="form-label">Stock</label>
+                                <input asp-for="Stock" class="form-control" type="number" min="0" />
+                                <span asp-validation-for="Stock" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoriaId" class="form-label">Categoría</label>
+                            <select asp-for="CategoriaId" asp-items="Model.Categorias" class="form-select">
+                                <option value="">-- Selecciona una categoría --</option>
+                            </select>
+                            <span asp-validation-for="CategoriaId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProveedorId" class="form-label">Proveedor</label>
+                            <select asp-for="ProveedorId" asp-items="Model.Proveedores" class="form-select">
+                                <option value="">-- Selecciona un proveedor --</option>
+                            </select>
+                            <span asp-validation-for="ProveedorId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            @if (!string.IsNullOrEmpty(Model.Imagen))
+                            {
+                                <label class="form-label">Imagen actual</label>
+                                <div class="mb-2">
+                                    <img src="@Model.Imagen" alt="Imagen actual" class="img-thumbnail" style="max-height: 140px;" />
+                                </div>
+                                <input type="hidden" asp-for="Imagen" />
+                            }
+                            <label asp-for="ImagenFile" class="form-label">Nueva imagen (opcional)</label>
+                            <input asp-for="ImagenFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" />
+                            <div class="form-text">JPG, PNG, GIF o WebP. Máximo 5 MB. Si no subes ninguna se mantiene la actual.</div>
+                            <span asp-validation-for="ImagenFile" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

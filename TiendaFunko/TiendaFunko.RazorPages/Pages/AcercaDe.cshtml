@@ -1,0 +1,48 @@
+@page "/acerca-de"
+@model TiendaFunko.Pages.AcercaDeModel
+@{
+    ViewData["Title"] = "Acerca de";
+}
+
+<div class="container py-4">
+    <h1 class="text-center mb-1 texto-blanco">Acerca de</h1>
+    <p class="text-center mb-5 texto-blanco">Conoce a los desarrolladores de Tienda Funko</p>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body d-flex flex-column align-items-center py-4" style="background-color: #acacd2">
+                    <img src="https://github.com/nicolasorteg.png"
+                         alt="Foto de GitHub de nicolasorteg"
+                         class="rounded-circle mb-3"
+                         style="width: 140px; height: 140px; object-fit: cover;"/>
+                    <h4 class="card-title mb-1">Nicolás Ortega</h4>
+                    <p class="text-muted mb-3">@@nicolasorteg</p>
+                    <a href="https://github.com/nicolasorteg"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-dark mt-auto">
+                        Ver perfil en GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body d-flex flex-column align-items-center py-4" style="background-color: #acacd2">
+                    <img src="https://github.com/Aitoraros.png"
+                         alt="Foto de GitHub de Aitoraros"
+                         class="rounded-circle mb-3"
+                         style="width: 140px; height: 140px; object-fit: cover;"/>
+                    <h4 class="card-title mb-1">Aitor Aróstegui</h4>
+                    <p class="text-muted mb-3">@@Aitoraros</p>
+                    <a href="https://github.com/Aitoraros"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-dark mt-auto">
+                        Ver perfil en GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

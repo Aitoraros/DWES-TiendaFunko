@@ -1,0 +1,79 @@
+@page "/funkos/{id:long}"
+@model DetallesModel
+@{
+    ViewData["Title"] = "Ficha de Funko";
+}
+
+<div class="funko-page">
+    <div class="funko-header text-center mb-4">
+        <h1 class="funko-titulo">Ficha de Funko</h1>
+        <p class="funko-num">Todos los datos del producto seleccionado.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="funko-card-img-wrapper">
+                    <img src="@Model.Funko.Imagen" alt="@Model.Funko.Nombre" class="funko-card-img" />
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title funko-card-titulo">@Model.Funko.Nombre</h2>
+
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">ID</span>
+                            <span>@Model.Funko.Id</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Precio</span>
+                            <span class="funko-card-precio">@Model.Funko.Precio.ToString("N2") €</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Stock</span>
+                            <span>
+                                <span class="badge @(Model.Funko.Stock > 0 ? "text-bg-success" : "text-bg-danger")">
+                                    @(Model.Funko.Stock > 0 ? $"{Model.Funko.Stock} unidades" : "Sin stock")
+                                </span>
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Categoría</span>
+                            <span class="badge text-bg-secondary">@Model.Funko.ResponseCategoria.Nombre</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Proveedor</span>
+                            <span>@Model.Funko.ResponseProveedor.Nombre</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Email proveedor</span>
+                            <span>@Model.Funko.ResponseProveedor.Email</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Teléfono proveedor</span>
+                            <span>@Model.Funko.ResponseProveedor.Telefono</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Creado</span>
+                            <span>@Model.Funko.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted">Última actualización</span>
+                            <span>@(Model.Funko.UpdatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "—")</span>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">Volver</a>
+                        <a asp-page="/Funkos/Editar" asp-route-id="@Model.Funko.Id"
+                           class="btn btn-primary">Editar</a>
+                        <form asp-page="/Funkos/Detalles" asp-page-handler="Eliminar" asp-route-id="@Model.Funko.Id"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
+                            <button type="submit" class="btn btn-outline-danger">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
