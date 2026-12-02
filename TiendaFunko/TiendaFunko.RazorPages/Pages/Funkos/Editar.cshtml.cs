@@ -40,6 +40,9 @@ public class EditarModel(
     [BindProperty]
     public IFormFile? ImagenFile { get; set; }
 
+    [BindProperty]
+    public bool EliminarImagen { get; set; }
+
     public SelectList Categorias { get; private set; } = default!;
     public SelectList Proveedores { get; private set; } = default!;
 
@@ -72,6 +75,10 @@ public class EditarModel(
         }
 
         var imagenAnterior = Imagen;
+        if (EliminarImagen)
+        {
+            Imagen = "/images/default-image.jpg";
+        }
         if (ImagenFile is { Length: > 0 })
         {
             try

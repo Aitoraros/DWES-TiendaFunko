@@ -23,11 +23,13 @@ builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client => {
 
 var app = builder.Build();
 
-// Almacenamiento de imágenes: la carpeta física vive en TiendaFunko.Shared/Storage
-// y se expone en la ruta /storage/...
+// Las imágenes nuevas se guardan en wwwroot/images/funkos y las sirve el static files por defecto.
+// La carpeta legacy TiendaFunko.Shared/Storage se sigue exponiendo en /storage/... para las
+// imágenes antiguas que ya están en la base de datos.
 var storagePath = Path.GetFullPath(Path.Combine(
     app.Environment.ContentRootPath, "..", "TiendaFunko.Shared", "Storage"));
 Directory.CreateDirectory(Path.Combine(storagePath, "funkos"));
+Directory.CreateDirectory(Path.Combine(app.Environment.WebRootPath, "images", "funkos"));
 
 // seed de datos iniciales (crea el esquema si no existe)
 using (var scope = app.Services.CreateScope()) {

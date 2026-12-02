@@ -2,10 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TiendaFunko.Shared.Dtos.Funkos;
 using TiendaFunko.Shared.Services.Funkos;
+using TiendaFunko.Shared.Storage;
 
 namespace TiendaFunko.Pages.Funkos;
 
-public class IndexModel(IFunkoService service) : PageModel {
+public class IndexModel(IFunkoService service, FunkoImageStorage imageStorage) : PageModel {
 
     public IReadOnlyList<ResponseFunkoDto> Funkos { get; private set; } = [];
 
@@ -43,7 +44,14 @@ public class IndexModel(IFunkoService service) : PageModel {
 
     public async Task<IActionResult> OnPostEliminarAsync(long id)
     {
-        await service.DeleteAsync(id);
+        var funko = await service.GetByIdAsync(id);
+        var eliminado = await service.DeleteAsync(id);
+
+        if (eliminado.IsSuccess && funko.IsSuccess)
+        {
+            imageStorage.Delete(funko.Value.Imagen);
+        }
+
         return RedirectToPage();
     }
     

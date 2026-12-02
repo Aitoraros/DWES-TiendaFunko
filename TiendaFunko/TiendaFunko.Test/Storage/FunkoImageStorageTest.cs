@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using FluentAssertions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -28,21 +28,24 @@ public class FunkoImageStorageTest {
     public class CasosValidos {
 
         private string _tempRoot = null!;
-        private string _apiRoot = null!;
+        private string _razorPagesRoot = null!;
         private string _expectedStorageDir = null!;
         private FunkoImageStorage _storage = null!;
 
         [SetUp]
         public void SetUp() {
             _tempRoot = Path.Combine(Path.GetTempPath(), $"funko_storage_test_{Guid.NewGuid():N}");
-            _apiRoot = Path.Combine(_tempRoot, "TiendaFunko.Api");
-            Directory.CreateDirectory(_apiRoot);
+            _razorPagesRoot = Path.Combine(_tempRoot, "TiendaFunko.RazorPages");
+            var wwwroot = Path.Combine(_razorPagesRoot, "wwwroot");
+            Directory.CreateDirectory(wwwroot
+            );
 
             _expectedStorageDir = Path.GetFullPath(
-                Path.Combine(_apiRoot, "..", "TiendaFunko.Shared", "Storage", "funkos"));
+                Path.Combine(wwwroot, "images", "funkos"));
 
             var envMock = new Mock<IWebHostEnvironment>();
-            envMock.Setup(e => e.ContentRootPath).Returns(_apiRoot);
+            envMock.Setup(e => e.ContentRootPath).Returns(_razorPagesRoot);
+            envMock.Setup(e => e.WebRootPath).Returns(wwwroot);
 
             _storage = new FunkoImageStorage(envMock.Object);
         }
@@ -103,26 +106,45 @@ public class FunkoImageStorageTest {
             // assert
             File.Exists(rutaFisica).Should().BeFalse();
         }
+
+        [Test]
+        public void Delete_UrlLegacyStorage_EliminaElArchivoFisico() {
+            // arrange
+            var legacyDir = Path.GetFullPath(Path.Combine(
+                _razorPagesRoot, "..", "TiendaFunko.Shared", "Storage", "funkos"));
+            Directory.CreateDirectory(legacyDir);
+            var rutaLegacy = Path.Combine(legacyDir, "legacy.png");
+            File.WriteAllText(rutaLegacy, "contenido");
+
+            // act
+            _storage.Delete("/storage/funkos/legacy.png");
+
+            // assert
+            File.Exists(rutaLegacy).Should().BeFalse();
+        }
     }
 
     [TestFixture]
     public class CasosInvalidos {
 
         private string _tempRoot = null!;
+        private string _razorPagesRoot = null!;
         private string _expectedStorageDir = null!;
         private FunkoImageStorage _storage = null!;
 
         [SetUp]
         public void SetUp() {
             _tempRoot = Path.Combine(Path.GetTempPath(), $"funko_storage_inv_{Guid.NewGuid():N}");
-            var apiRoot = Path.Combine(_tempRoot, "TiendaFunko.Api");
-            Directory.CreateDirectory(apiRoot);
+            _razorPagesRoot = Path.Combine(_tempRoot, "TiendaFunko.RazorPages");
+            var wwwroot = Path.Combine(_razorPagesRoot, "wwwroot");
+            Directory.CreateDirectory(wwwroot);
 
             _expectedStorageDir = Path.GetFullPath(
-                Path.Combine(apiRoot, "..", "TiendaFunko.Shared", "Storage", "funkos"));
+                Path.Combine(wwwroot, "images", "funkos"));
 
             var envMock = new Mock<IWebHostEnvironment>();
-            envMock.Setup(e => e.ContentRootPath).Returns(apiRoot);
+            envMock.Setup(e => e.ContentRootPath).Returns(_razorPagesRoot);
+            envMock.Setup(e => e.WebRootPath).Returns(wwwroot);
 
             _storage = new FunkoImageStorage(envMock.Object);
         }

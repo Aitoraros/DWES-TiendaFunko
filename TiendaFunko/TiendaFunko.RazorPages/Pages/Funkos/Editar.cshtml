@@ -56,14 +56,16 @@
                             @if (!string.IsNullOrEmpty(Model.Imagen))
                             {
                                 <label class="form-label">Imagen actual</label>
-                                <div class="mb-2">
-                                    <img src="@Model.Imagen" alt="Imagen actual" class="img-thumbnail" style="max-height: 140px;" />
+                                <div class="d-flex align-items-start gap-2 mb-2">
+                                    <img id="previewImagen" src="@Model.Imagen" alt="Imagen actual" class="img-thumbnail" style="max-height: 140px;" />
+                                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="eliminarFotoActual()">Eliminar foto actual</button>
                                 </div>
                                 <input type="hidden" asp-for="Imagen" />
                             }
+                            <input type="hidden" name="EliminarImagen" id="eliminarImagen" value="@(Model.EliminarImagen ? "true" : "false")" />
                             <label asp-for="ImagenFile" class="form-label">Nueva imagen (opcional)</label>
                             <input asp-for="ImagenFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" />
-                            <div class="form-text">JPG, PNG, GIF o WebP. Máximo 5 MB. Si no subes ninguna se mantiene la actual.</div>
+                            <div class="form-text">JPG, PNG, GIF o WebP. Máximo 5 MB. Si no subes ninguna se mantiene la actual. Puedes eliminarla para volver a la imagen predeterminada.</div>
                             <span asp-validation-for="ImagenFile" class="text-danger"></span>
                         </div>
 
