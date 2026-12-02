@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Bson;
 using Testcontainers.MongoDb;
@@ -88,8 +88,8 @@ public class DbSeederTest {
         proveedores.Should().HaveCount(2);
         proveedores.Select(p => p.Id.ToString()).Should().Contain([DbSeeder.ProveedorDefaultId, DbSeeder.ProveedorSecundarioId]);
 
-        funkos.Should().HaveCount(8);
-        funkos.Select(f => f.Nombre).Should().Contain(["Luffy", "Darth Vader", "SpiderMan", "Teemo"]);
+        funkos.Should().HaveCount(15);
+        funkos.Select(f => f.Nombre).Should().Contain(["Luffy", "Darth Vader", "SpiderMan", "Teemo", "Goku", "Lionel Messi", "Taylor Swift", "Dwayne Johnson", "Homer Simpson", "Mario", "Batman", "Sheldon Cooper"]);
     }
 
     [Test]
@@ -108,7 +108,7 @@ public class DbSeederTest {
 
         (await pgCheck.Categorias.CountAsync()).Should().Be(6);
         (await mongoCheck.Proveedores.CountAsync()).Should().Be(2);
-        (await pgCheck.Funkos.CountAsync()).Should().Be(8);
+        (await pgCheck.Funkos.CountAsync()).Should().Be(15);
     }
 
     [Test]

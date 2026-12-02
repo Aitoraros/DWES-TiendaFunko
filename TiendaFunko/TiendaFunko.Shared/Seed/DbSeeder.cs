@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using MongoDB.Bson;
 using TiendaFunko.Shared.Entity;
 using TiendaFunko.Shared.Models;
@@ -101,7 +101,7 @@ public class DbSeeder {
                     Precio = 15.25m, 
                     Stock = 8, 
                     Imagen = "/images/default-image.jpg", 
-                    CategoriaId = "CatDefault3", 
+                    CategoriaId = "CatDefault6", 
                     ProveedorId = ProveedorDefaultId, 
                     CreatedAt = fecha, 
                     IsDeleted = false 
@@ -146,6 +146,83 @@ public class DbSeeder {
                     Stock = 30, 
                     Imagen = "/images/default-image.jpg", 
                     CategoriaId = "CatDefault2", 
+                    ProveedorId = ProveedorSecundarioId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Goku", 
+                    Precio = 16.99m, 
+                    Stock = 25, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault1", 
+                    ProveedorId = ProveedorDefaultId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Lionel Messi", 
+                    Precio = 19.99m, 
+                    Stock = 40, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault4", 
+                    ProveedorId = ProveedorDefaultId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Taylor Swift", 
+                    Precio = 17.50m, 
+                    Stock = 12, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault3", 
+                    ProveedorId = ProveedorSecundarioId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Dwayne Johnson", 
+                    Precio = 18.00m, 
+                    Stock = 10, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault3", 
+                    ProveedorId = ProveedorDefaultId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Homer Simpson", 
+                    Precio = 14.75m, 
+                    Stock = 22, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault6", 
+                    ProveedorId = ProveedorSecundarioId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Mario", 
+                    Precio = 16.25m, 
+                    Stock = 35, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault2", 
+                    ProveedorId = ProveedorDefaultId, 
+                    CreatedAt = fecha, 
+                    IsDeleted = false 
+                },
+                new Funko 
+                { 
+                    Nombre = "Batman", 
+                    Precio = 20.50m, 
+                    Stock = 18, 
+                    Imagen = "/images/default-image.jpg", 
+                    CategoriaId = "CatDefault5", 
                     ProveedorId = ProveedorSecundarioId, 
                     CreatedAt = fecha, 
                     IsDeleted = false 
