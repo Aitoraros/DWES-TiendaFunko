@@ -84,7 +84,7 @@ public class FunkoMapperTest {
             var res = _funko.ToResponseDto(_proveedor);
 
             // assert
-            res.Imagen.Should().Be("/uploads/images/default-funko.jpg");
+            res.Imagen.Should().Be("/images/default-image.jpg");
         }
 
         [Test]
@@ -138,7 +138,7 @@ public class FunkoMapperTest {
             var res = dto.ToEntity();
 
             // assert
-            res.Imagen.Should().Be("/uploads/images/default-funko.jpg");
+            res.Imagen.Should().Be("/images/default-image.jpg");
         }
 
         // ---------- UpdateEntity (PUT completo) ----------

@@ -18,6 +18,7 @@
         <PackageReference Include="Testcontainers.PostgreSql" />
         <PackageReference Include="Testcontainers.MongoDb" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+        <PackageReference Include="Moq"/>
     </ItemGroup>
 
     <ItemGroup>

@@ -77,7 +77,6 @@ public class ProveedorRepositoryTest {
     [TestFixture]
     public class CasosInvalidos : MongoTestBase {
 
-        private AppDbContext _unused = null!;
         private AppMongoDbContext _context = null!;
         private IProveedorRepository _repository = null!;
 
