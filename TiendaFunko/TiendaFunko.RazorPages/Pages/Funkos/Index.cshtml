@@ -47,11 +47,12 @@
             {
                 <div class="col d-flex" data-testid="fila-producto">
                     <div class="card funko-card w-100">
-                        <div class="funko-card-img-wrapper">
-                            <img src="@funko.Imagen" alt="@funko.Nombre" class="funko-card-img" loading="lazy" />
-                        </div>
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title funko-card-titulo">@funko.Nombre</h5>
+                        <a asp-page="/Funkos/Detalles" asp-route-id="@funko.Id" class="text-decoration-none text-reset">
+                            <div class="funko-card-img-wrapper">
+                                <img src="@funko.Imagen" alt="@funko.Nombre" class="funko-card-img" loading="lazy" />
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title funko-card-titulo">@funko.Nombre</h5>
                             <span class="badge text-bg-secondary align-self-start mb-2">
                                 @funko.ResponseCategoria.Nombre
                             </span>
@@ -62,7 +63,8 @@
                                     @(funko.Stock > 0 ? $"Stock: {funko.Stock}" : "Sin stock")
                                 </span>
                             </div>
-                        </div>
+                            </div>
+                        </a>
                         <div class="card-footer bg-transparent border-0 d-flex gap-2">
                             @* Enlaces de edición: el Id viaja como segmento de la ruta de la página. *@
                             <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id"

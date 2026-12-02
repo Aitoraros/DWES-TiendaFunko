@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using TiendaFunko.Shared.Dtos.Funkos;
+using TiendaFunko.Shared.Storage;
 using TiendaFunko.Shared.Repositories.Categorias;
 using TiendaFunko.Shared.Repositories.Proveedores;
 using TiendaFunko.Shared.Services.Funkos;
@@ -12,7 +13,8 @@ namespace TiendaFunko.Pages.Funkos;
 public class EditarModel(
     IFunkoService service,
     ICategoriaRepository categoriaRepository,
-    IProveedorRepository proveedorRepository) : PageModel
+    IProveedorRepository proveedorRepository,
+    FunkoImageStorage imageStorage) : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public long Id { get; set; }
@@ -34,6 +36,9 @@ public class EditarModel(
 
     [BindProperty, MaxLength(500)]
     public string? Imagen { get; set; }
+
+    [BindProperty]
+    public IFormFile? ImagenFile { get; set; }
 
     public SelectList Categorias { get; private set; } = default!;
     public SelectList Proveedores { get; private set; } = default!;
@@ -66,14 +71,38 @@ public class EditarModel(
             return Page();
         }
 
+        var imagenAnterior = Imagen;
+        if (ImagenFile is { Length: > 0 })
+        {
+            try
+            {
+                Imagen = await imageStorage.SaveAsync(ImagenFile);
+            }
+            catch (InvalidDataException ex)
+            {
+                ModelState.AddModelError(nameof(ImagenFile), ex.Message);
+                await CargarListasAsync();
+                return Page();
+            }
+        }
+
         var dto = new UpdateFunkoDto(Nombre, Precio, Stock, CategoriaId, ProveedorId, Imagen);
         var result = await service.UpdateAsync(Id, dto);
 
         if (result.IsFailure)
         {
+            if (Imagen != imagenAnterior && Imagen is not null)
+            {
+                imageStorage.Delete(Imagen);
+            }
             ModelState.AddModelError(string.Empty, result.Error.Message);
             await CargarListasAsync();
             return Page();
+        }
+
+        if (Imagen != imagenAnterior)
+        {
+            imageStorage.Delete(imagenAnterior);
         }
 
         return RedirectToPage("/Funkos/Index");

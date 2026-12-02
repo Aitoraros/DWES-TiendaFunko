@@ -14,7 +14,7 @@
         <div class="col-md-8 col-lg-6">
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <form method="post">
+                    <form method="post" enctype="multipart/form-data">
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
                         <div class="mb-3">
@@ -53,9 +53,18 @@
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Imagen" class="form-label">Imagen (URL, opcional)</label>
-                            <input asp-for="Imagen" class="form-control" placeholder="https://..." />
-                            <span asp-validation-for="Imagen" class="text-danger"></span>
+                            @if (!string.IsNullOrEmpty(Model.Imagen))
+                            {
+                                <label class="form-label">Imagen actual</label>
+                                <div class="mb-2">
+                                    <img src="@Model.Imagen" alt="Imagen actual" class="img-thumbnail" style="max-height: 140px;" />
+                                </div>
+                                <input type="hidden" asp-for="Imagen" />
+                            }
+                            <label asp-for="ImagenFile" class="form-label">Nueva imagen (opcional)</label>
+                            <input asp-for="ImagenFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" />
+                            <div class="form-text">JPG, PNG, GIF o WebP. Máximo 5 MB. Si no subes ninguna se mantiene la actual.</div>
+                            <span asp-validation-for="ImagenFile" class="text-danger"></span>
                         </div>
 
                         <div class="d-flex gap-2 justify-content-end">
