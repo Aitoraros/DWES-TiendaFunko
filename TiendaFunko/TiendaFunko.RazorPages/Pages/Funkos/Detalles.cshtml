@@ -66,11 +66,8 @@
                         <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">Volver</a>
                         <a asp-page="/Funkos/Editar" asp-route-id="@Model.Funko.Id"
                            class="btn btn-primary">Editar</a>
-                        <form asp-page="/Funkos/Detalles" asp-page-handler="Eliminar" asp-route-id="@Model.Funko.Id"
-                              method="post" class="d-inline"
-                              onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
-                            <button type="submit" class="btn btn-outline-danger">Eliminar</button>
-                        </form>
+                        <a asp-page="/Funkos/Eliminar" asp-route-id="@Model.Funko.Id"
+                           class="btn btn-outline-danger">Eliminar</a>
                     </div>
                 </div>
             </div>

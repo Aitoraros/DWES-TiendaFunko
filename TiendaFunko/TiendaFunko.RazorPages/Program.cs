@@ -1,9 +1,7 @@
 using TiendaFunko.Services;
-using TiendaFunko.Shared.Entity;
-using TiendaFunko.Shared.Storage;
 using TiendaFunko.Shared.Infrastructures;
-using TiendaFunko.Shared.Seed;
 using TiendaFunko.Shared.Services.Funkos;
+using TiendaFunko.Shared.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,14 +22,6 @@ var app = builder.Build();
 
 // Las imágenes se guardan en wwwroot/images/funkos y las sirve el static files por defecto.
 Directory.CreateDirectory(Path.Combine(app.Environment.WebRootPath, "images", "funkos"));
-
-// seed de datos iniciales (crea el esquema si no existe)
-using (var scope = app.Services.CreateScope()) {
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    var dbMongo = scope.ServiceProvider.GetRequiredService<AppMongoDbContext>();
-    await db.Database.EnsureCreatedAsync();
-    await DbSeeder.SeedAsync(db, dbMongo);
-}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment()) {

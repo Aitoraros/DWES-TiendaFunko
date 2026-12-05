@@ -1,6 +1,5 @@
 using CSharpFunctionalExtensions;
 using FluentValidation;
-using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Logging;
 using TiendaFunko.Shared.Dtos.Funkos;
 using TiendaFunko.Shared.Errors.Common;
@@ -35,10 +34,13 @@ public class FunkoService(
 
         var funkos = await funkoRepository.GetAllAsync();
 
-        var respuesta = new List<ResponseFunkoDto>();
+        // una sola consulta a Mongo en lugar de una por funko (evita el N+1)
+        var proveedores = (await proveedorRepository.GetAllAsync())
+            .ToDictionary(p => p.Id.ToString());
+
+        var respuesta = new List<ResponseFunkoDto>(funkos.Count);
         foreach (var funko in funkos) {
-            var proveedor = await proveedorRepository.GetByIdAsync(funko.ProveedorId);
-            if (proveedor is null) {
+            if (!proveedores.TryGetValue(funko.ProveedorId, out var proveedor)) {
                 logger.LogWarning("El proveedor {ProveedorId} del funko {Id} no existe, se omite", funko.ProveedorId, funko.Id);
                 continue;
             }

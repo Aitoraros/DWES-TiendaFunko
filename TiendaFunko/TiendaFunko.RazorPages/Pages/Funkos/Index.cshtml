@@ -70,16 +70,9 @@
                             <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id"
                                class="btn btn-primary btn-sm flex-fill">Editar</a>
 
-                            @* El formulario de borrado va en un POST con token anti-forgery.
-                               Un enlace <a href> dispara un GET, y un GET no debe borrar nada. *@
-                            <form asp-page="/Funkos/Index" asp-page-handler="Eliminar" asp-route-id="@funko.Id"
-                                  method="post" class="flex-fill"
-                                  onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
-                                <button type="submit" class="btn btn-outline-danger btn-sm w-100"
-                                        data-testid="boton-eliminar">
-                                    Eliminar
-                                </button>
-                            </form>
+                            <a asp-page="/Funkos/Eliminar" asp-route-id="@funko.Id"
+                               class="btn btn-outline-danger btn-sm flex-fill"
+                               data-testid="boton-eliminar">Eliminar</a>
                         </div>
                     </div>
                 </div>

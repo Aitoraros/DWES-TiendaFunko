@@ -20,10 +20,4 @@ public class DetallesModel(IFunkoService service) : PageModel
         Funko = result.Value;
         return Page();
     }
-
-    public async Task<IActionResult> OnPostEliminarAsync(long id)
-    {
-        await service.DeleteAsync(id);
-        return RedirectToPage("/Funkos/Index");
-    }
 }

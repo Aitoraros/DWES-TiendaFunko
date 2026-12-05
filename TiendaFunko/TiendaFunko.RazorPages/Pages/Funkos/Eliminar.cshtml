@@ -1,0 +1,36 @@
+@page "/funkos/{id:long}/eliminar"
+@model EliminarModel
+@{
+    ViewData["Title"] = "Eliminar Funko";
+}
+
+<div class="funko-page">
+    <div class="funko-header text-center mb-4">
+        <h1 class="funko-titulo">Eliminar Funko</h1>
+        <p class="funko-num">Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="funko-card-img-wrapper">
+                    <img src="@Model.Funko.Imagen" alt="@Model.Funko.Nombre" class="funko-card-img" />
+                </div>
+                <div class="card-body text-center">
+                    <h2 class="card-title funko-card-titulo">@Model.Funko.Nombre</h2>
+                    <p class="text-muted mb-3">
+                        @Model.Funko.ResponseCategoria.Nombre ·
+                        <span class="funko-card-precio">@Model.Funko.Precio.ToString("N2") €</span>
+                    </p>
+
+                    <p>¿Seguro que quieres eliminar este producto?</p>
+
+                    <form method="post" class="d-flex gap-2 justify-content-center">
+                        <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
