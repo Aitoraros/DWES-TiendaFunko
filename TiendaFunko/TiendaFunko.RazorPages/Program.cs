@@ -1,4 +1,3 @@
-using Microsoft.Extensions.FileProviders;
 using TiendaFunko.Services;
 using TiendaFunko.Shared.Entity;
 using TiendaFunko.Shared.Storage;
@@ -23,12 +22,7 @@ builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client => {
 
 var app = builder.Build();
 
-// Las imágenes nuevas se guardan en wwwroot/images/funkos y las sirve el static files por defecto.
-// La carpeta legacy TiendaFunko.Shared/Storage se sigue exponiendo en /storage/... para las
-// imágenes antiguas que ya están en la base de datos.
-var storagePath = Path.GetFullPath(Path.Combine(
-    app.Environment.ContentRootPath, "..", "TiendaFunko.Shared", "Storage"));
-Directory.CreateDirectory(Path.Combine(storagePath, "funkos"));
+// Las imágenes se guardan en wwwroot/images/funkos y las sirve el static files por defecto.
 Directory.CreateDirectory(Path.Combine(app.Environment.WebRootPath, "images", "funkos"));
 
 // seed de datos iniciales (crea el esquema si no existe)
@@ -47,12 +41,6 @@ if (!app.Environment.IsDevelopment()) {
 }
 
 app.UseHttpsRedirection();
-
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(storagePath),
-    RequestPath = "/storage"
-});
 
 app.UseRouting();
 

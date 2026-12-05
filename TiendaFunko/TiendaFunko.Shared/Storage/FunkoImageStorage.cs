@@ -12,18 +12,12 @@ public class FunkoImageStorage(IWebHostEnvironment env)
 
     private const long MaxBytes = 5 * 1024 * 1024; // 5 MB
 
-    /// <summary>URL pública bajo la que se sirven los ficheros nuevos.</summary>
+    /// <summary>URL pública bajo la que se sirven los ficheros.</summary>
     public const string PublicBasePath = "/images/funkos";
-
-    /// <summary>URL pública antigua (/storage/funkos/...), solo para borrar ficheros legacy.</summary>
-    private const string LegacyPublicBasePath = "/storage/funkos";
 
     private string StorageDir => Path.GetFullPath(Path.Combine(
         env.WebRootPath, "images", "funkos"));
 
-    private string LegacyStorageDir => Path.GetFullPath(Path.Combine(
-        env.ContentRootPath, "..", "TiendaFunko.Shared", "Storage", "funkos"));
-    
     public async Task<string> SaveAsync(IFormFile file)
     {
         var extension = Path.GetExtension(file.FileName);
@@ -49,29 +43,16 @@ public class FunkoImageStorage(IWebHostEnvironment env)
     }
 
     /// <summary>
-    /// Borra el fichero físico si la URL apunta a nuestro storage (ruta nueva o legacy).
+    /// Borra el fichero físico si la URL apunta a nuestro storage.
     /// Ignora URLs externas y la imagen por defecto.
     /// </summary>
     public void Delete(string? imageUrl)
     {
-        if (string.IsNullOrEmpty(imageUrl))
-        {
-            return;
-        }
+        if (string.IsNullOrEmpty(imageUrl)) return;
 
-        string? fullPath = null;
-        if (imageUrl.StartsWith(PublicBasePath + "/", StringComparison.OrdinalIgnoreCase))
-        {
-            fullPath = Path.Combine(StorageDir, Path.GetFileName(imageUrl));
-        }
-        else if (imageUrl.StartsWith(LegacyPublicBasePath + "/", StringComparison.OrdinalIgnoreCase))
-        {
-            fullPath = Path.Combine(LegacyStorageDir, Path.GetFileName(imageUrl));
-        }
+        if (!imageUrl.StartsWith(PublicBasePath + "/", StringComparison.OrdinalIgnoreCase)) return;
 
-        if (fullPath is not null && File.Exists(fullPath))
-        {
-            File.Delete(fullPath);
-        }
+        var fullPath = Path.Combine(StorageDir, Path.GetFileName(imageUrl));
+        if (File.Exists(fullPath)) File.Delete(fullPath);
     }
 }

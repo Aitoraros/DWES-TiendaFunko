@@ -47,11 +47,9 @@ public class IndexModel(IFunkoService service, FunkoImageStorage imageStorage) :
         var funko = await service.GetByIdAsync(id);
         var eliminado = await service.DeleteAsync(id);
 
-        if (eliminado.IsSuccess && funko.IsSuccess)
-        {
+        if (eliminado.IsSuccess && funko.IsSuccess) 
             imageStorage.Delete(funko.Value.Imagen);
-        }
-
+        
         return RedirectToPage();
     }
     

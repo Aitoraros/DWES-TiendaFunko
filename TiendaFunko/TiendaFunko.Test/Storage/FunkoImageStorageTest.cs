@@ -107,21 +107,6 @@ public class FunkoImageStorageTest {
             File.Exists(rutaFisica).Should().BeFalse();
         }
 
-        [Test]
-        public void Delete_UrlLegacyStorage_EliminaElArchivoFisico() {
-            // arrange
-            var legacyDir = Path.GetFullPath(Path.Combine(
-                _razorPagesRoot, "..", "TiendaFunko.Shared", "Storage", "funkos"));
-            Directory.CreateDirectory(legacyDir);
-            var rutaLegacy = Path.Combine(legacyDir, "legacy.png");
-            File.WriteAllText(rutaLegacy, "contenido");
-
-            // act
-            _storage.Delete("/storage/funkos/legacy.png");
-
-            // assert
-            File.Exists(rutaLegacy).Should().BeFalse();
-        }
     }
 
     [TestFixture]
@@ -190,7 +175,6 @@ public class FunkoImageStorageTest {
         [TestCase("")]
         [TestCase("/images/default-image.jpg")]
         [TestCase("https://externo.com/foto.png")]
-        [TestCase("/storage/funkos/no-existe.png")]
         public async Task Delete_UrlExternaNulaOInexistente_NoBorraArchivosExistentesNiLanzaError(string? url) {
             // arrange
             var urlGuardada = await _storage.SaveAsync(CrearArchivoFalso("intacto.png", 256));
