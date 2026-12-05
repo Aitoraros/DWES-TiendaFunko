@@ -30,6 +30,7 @@ public class EliminarModel(IFunkoService service, FunkoImageStorage imageStorage
         if (eliminado.IsSuccess && funko.IsSuccess)
         {
             imageStorage.Delete(funko.Value.Imagen);
+            TempData["Mensaje"] = "Funko eliminado correctamente.";
         }
 
         return RedirectToPage("/Funkos/Index");

@@ -112,6 +112,7 @@ public class EditarModel(
             imageStorage.Delete(imagenAnterior);
         }
 
+        TempData["Mensaje"] = "Funko actualizado correctamente.";
         return RedirectToPage("/Funkos/Index");
     }
 

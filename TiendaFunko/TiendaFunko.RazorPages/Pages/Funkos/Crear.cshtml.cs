@@ -81,6 +81,7 @@ public class CrearModel(
             return Page();
         }
 
+        TempData["Mensaje"] = "Funko creado correctamente.";
         return RedirectToPage("/Funkos/Index");
     }
 
