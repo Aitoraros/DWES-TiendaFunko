@@ -1,0 +1,84 @@
+@page "/carrito"
+@model TiendaFunko.Pages.Carrito.IndexModel
+@{
+    ViewData["Title"] = "Tu carrito";
+}
+
+<div class="funko-page">
+    <div class="funko-header text-center mb-4">
+        <h1 class="funko-titulo">Tu carrito</h1>
+        <p class="funko-num">Los funkos que has ido añadiendo en esta sesión.</p>
+    </div>
+
+    @* Los mismos avisos Post-Redirect-Get del catálogo: el carrito también cierra sus
+       POST con una redirección, y el mensaje cruza el redirect en TempData. *@
+    @if (TempData["Mensaje"] is string mensaje)
+    {
+        <div class="alert alert-success text-center" role="alert">@mensaje</div>
+    }
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger text-center" role="alert">@error</div>
+    }
+
+    @if (Model.Lineas.Count == 0)
+    {
+        <div class="texto-blanco funko-vacio text-center py-5">
+            <div class="funko-vacio-icono">🛒</div>
+            <p class="mt-3 mb-0">Tu carrito está vacío.</p>
+            <a asp-page="/Funkos/Index" class="btn btn-primary mt-3">Volver al catálogo</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" data-testid="tabla-carrito">
+                    <thead>
+                        <tr>
+                            <th>Funko</th>
+                            <th>Precio</th>
+                            <th class="text-center">Cantidad</th>
+                            <th>Subtotal</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var linea in Model.Lineas)
+                    {
+                        <tr data-testid="linea-carrito">
+                            <td><strong>@linea.Nombre</strong></td>
+                            @* El precio es el de cuando se añadió, no el del catálogo de hoy. *@
+                            <td class="funko-card-precio">@linea.Precio.ToString("N2") €</td>
+                            <td class="text-center">@linea.Cantidad</td>
+                            <td class="funko-card-precio">@linea.Subtotal.ToString("N2") €</td>
+                            <td class="text-end">
+                                <form asp-page="/Carrito/Index" asp-page-handler="Quitar"
+                                      asp-route-id="@linea.FunkoId" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm"
+                                            data-testid="quitar-@linea.FunkoId">Quitar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @* Los totales salen de las propias líneas: la vista solo suma lo que ya lleva. *@
+        var unidades = Model.Lineas.Sum(l => l.Cantidad);
+        <p class="funko-card-precio fs-5 mt-3 text-white" data-testid="total-carrito">
+            Total: @Model.Lineas.Sum(l => l.Subtotal).ToString("N2") €
+            (@(unidades == 1 ? "1 unidad" : $"{unidades} unidades"))
+        </p>
+
+        <div class="d-flex gap-2 justify-content-end">
+            <form asp-page="/Carrito/Index" asp-page-handler="Vaciar" method="post">
+                <button type="submit" class="btn btn-outline-danger" data-testid="boton-vaciar">Vaciar carrito</button>
+            </form>
+            <a asp-page="/Funkos/Index" class="btn btn-outline-info">Seguir comprando</a>
+        </div>
+    }
+</div>

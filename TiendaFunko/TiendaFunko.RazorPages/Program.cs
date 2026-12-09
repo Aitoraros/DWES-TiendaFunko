@@ -4,6 +4,7 @@ using TiendaFunko.Shared.Entity;
 using TiendaFunko.Shared.Infrastructures;
 using TiendaFunko.Shared.Models;
 using TiendaFunko.Shared.Seed;
+using TiendaFunko.Shared.Services.Cart;
 using TiendaFunko.Shared.Services.Funkos;
 using TiendaFunko.Shared.Storage;
 
@@ -35,6 +36,16 @@ builder.Services.AddServices(builder.Configuration);
 builder.Services.AddValidation();
 builder.Services.AddSingleton<FunkoImageStorage>();
 
+// Carrito de la compra en sesión (solo RazorPages)
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options => {
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+builder.Services.AddScoped<ICartService, CartService>();
+
 // Los funkos se consumen a través de la API REST (se registra después de AddServices
 // para que esta implementación de IFunkoService tenga prioridad sobre FunkoService)
 builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client => {
@@ -65,6 +76,8 @@ if (!app.Environment.IsDevelopment()) {
 app.UseHttpsRedirection();
 
 app.UseRouting();
+
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

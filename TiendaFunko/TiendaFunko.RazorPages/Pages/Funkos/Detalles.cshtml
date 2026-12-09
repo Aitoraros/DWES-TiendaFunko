@@ -2,6 +2,7 @@
 @model DetallesModel
 @{
     ViewData["Title"] = "Ficha de Funko";
+    var returnUrl = ViewContext.HttpContext.Request.Path.Value + ViewContext.HttpContext.Request.QueryString.Value;
 }
 
 <div class="funko-page">
@@ -9,6 +10,16 @@
         <h1 class="funko-titulo">Ficha de Funko</h1>
         <p class="funko-num">Todos los datos del producto seleccionado.</p>
     </div>
+
+    @if (TempData["Mensaje"] is string mensaje)
+    {
+        <div class="alert alert-success text-center" role="alert">@mensaje</div>
+    }
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger text-center" role="alert">@error</div>
+    }
 
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
@@ -68,6 +79,14 @@
                     </ul>
 
                     <div class="d-flex gap-2 justify-content-end">
+                        @if (User.IsInRole(Roles.User))
+                        {
+                            <form asp-page="/Carrito/Index" asp-page-handler="Anadir"
+                                  asp-route-id="@Model.Funko.Id" method="post">
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button type="submit" class="btn btn-warning">🛒 Añadir al carrito</button>
+                            </form>
+                        }
                         <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">Volver</a>
                         @if (User.IsInRole(Roles.Admin))
                         {

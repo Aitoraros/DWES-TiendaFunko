@@ -1,5 +1,6 @@
 @using TiendaFunko.Shared.Repositories.Categorias
 @inject ICategoriaRepository CategoriaRepository
+@inject TiendaFunko.Shared.Services.Cart.ICartService Carrito
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,9 +38,24 @@
                     </li>
                 </ul>
 
+                @{
+                    var unidadesCarrito = User.IsInRole(Roles.User) ? Carrito.TotalUnits : 0;
+                }
                 <ul class="navbar-nav align-items-sm-center">
                     @if (User.Identity?.IsAuthenticated == true)
                     {
+                        @if (User.IsInRole(Roles.User))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Carrito/Index">
+                                    🛒 Carrito
+                                    @if (unidadesCarrito > 0)
+                                    {
+                                        <span class="badge bg-danger">@unidadesCarrito</span>
+                                    }
+                                </a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <span class="nav-link">
                                 👤 <b>@User.Identity.Name</b>
