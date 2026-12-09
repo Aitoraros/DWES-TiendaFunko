@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using TiendaFunko.Shared.Models;
+using TiendaFunko.Shared.Security;
 using static System.String;
 
 namespace TiendaFunko.Shared.Seed;
@@ -21,7 +22,7 @@ public static class UserRoleSeeder
 
     private static async Task EnsureRolesExistAsync(RoleManager<IdentityRole<long>> roleManager, ILogger logger)
     {
-        string[] rolesRequeridos = ["ADMIN", "USER"];
+        string[] rolesRequeridos = [Roles.Admin, Roles.User];
 
         foreach (var rol in rolesRequeridos)
         {
@@ -41,7 +42,7 @@ public static class UserRoleSeeder
             password: "Admin123@",
             nombre: "Administrador",
             apellido: "Dios",
-            role: "ADMIN"
+            role: Roles.Admin
         );
 
         // user normal
@@ -52,7 +53,7 @@ public static class UserRoleSeeder
             password: "User123@",
             nombre: "Usuario",
             apellido: "Normal",
-            role: "USER"
+            role: Roles.User
         );
     }
 
@@ -80,10 +81,23 @@ public static class UserRoleSeeder
 
         var resultadoCreacion = await userManager.CreateAsync(nuevoUsuario, password);
 
-        if (resultadoCreacion.Succeeded) {
-            await userManager.AddToRoleAsync(nuevoUsuario, role);
-        } else {
-            var join = Join(" | ", resultadoCreacion.Errors.Select(e => e.Description));
+        if (!resultadoCreacion.Succeeded)
+        {
+            logger.LogError(
+                "No se pudo crear el usuario {Email}: {Errores}",
+                email,
+                Join(" | ", resultadoCreacion.Errors.Select(e => e.Description)));
+            return;
+        }
+
+        var resultadoRol = await userManager.AddToRoleAsync(nuevoUsuario, role);
+        if (!resultadoRol.Succeeded)
+        {
+            logger.LogError(
+                "No se pudo asignar el rol {Role} al usuario {Email}: {Errores}",
+                role,
+                email,
+                Join(" | ", resultadoRol.Errors.Select(e => e.Description)));
         }
     }
 }

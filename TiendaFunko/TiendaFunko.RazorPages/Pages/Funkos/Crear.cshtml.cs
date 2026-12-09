@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -7,9 +8,11 @@ using TiendaFunko.Shared.Storage;
 using TiendaFunko.Shared.Repositories.Categorias;
 using TiendaFunko.Shared.Repositories.Proveedores;
 using TiendaFunko.Shared.Services.Funkos;
+using TiendaFunko.Shared.Security;
 
 namespace TiendaFunko.Pages.Funkos;
 
+[Authorize(Roles = Roles.Admin)]
 public class CrearModel(
     IFunkoService service,
     ICategoriaRepository categoriaRepository,

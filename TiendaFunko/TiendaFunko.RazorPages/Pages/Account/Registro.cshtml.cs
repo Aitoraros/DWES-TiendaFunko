@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TiendaFunko.Shared.Models;
+using TiendaFunko.Shared.Security;
 
 namespace TiendaFunko.Pages.Account;
 
@@ -63,18 +64,30 @@ public class RegistroModel(
         };
 
         var resultado = await userManager.CreateAsync(usuario, Input.Password);
-        if (resultado.Succeeded)
+        if (!resultado.Succeeded)
         {
-            await userManager.AddToRoleAsync(usuario, "USER");
-            await signInManager.SignInAsync(usuario, isPersistent: false);
-            return RedirectToPage("/Funkos/Index");
+            foreach (var error in resultado.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return Page();
         }
 
-        foreach (var error in resultado.Errors)
+        var resultadoRol = await userManager.AddToRoleAsync(usuario, Roles.User);
+        if (!resultadoRol.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, error.Description);
+            await userManager.DeleteAsync(usuario);
+
+            foreach (var error in resultadoRol.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return Page();
         }
 
-        return Page();
+        await signInManager.SignInAsync(usuario, isPersistent: false);
+        return RedirectToPage("/Funkos/Index");
     }
 }

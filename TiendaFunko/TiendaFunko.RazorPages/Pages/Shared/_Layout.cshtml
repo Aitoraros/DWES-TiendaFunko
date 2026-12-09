@@ -43,7 +43,7 @@
                         <li class="nav-item">
                             <span class="nav-link">
                                 👤 <b>@User.Identity.Name</b>
-                                @if (User.IsInRole("ADMIN"))
+                                @if (User.IsInRole(Roles.Admin))
                                 {
                                     <span class="badge bg-warning text-dark ms-1">Admin</span>
                                 }

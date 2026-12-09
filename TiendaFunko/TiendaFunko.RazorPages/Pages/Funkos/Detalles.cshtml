@@ -64,10 +64,13 @@
 
                     <div class="d-flex gap-2 justify-content-end">
                         <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">Volver</a>
-                        <a asp-page="/Funkos/Editar" asp-route-id="@Model.Funko.Id"
-                           class="btn btn-primary">Editar</a>
-                        <a asp-page="/Funkos/Eliminar" asp-route-id="@Model.Funko.Id"
-                           class="btn btn-outline-danger">Eliminar</a>
+                        @if (User.IsInRole(Roles.Admin))
+                        {
+                            <a asp-page="/Funkos/Editar" asp-route-id="@Model.Funko.Id"
+                               class="btn btn-primary">Editar</a>
+                            <a asp-page="/Funkos/Eliminar" asp-route-id="@Model.Funko.Id"
+                               class="btn btn-outline-danger">Eliminar</a>
+                        }
                     </div>
                 </div>
             </div>

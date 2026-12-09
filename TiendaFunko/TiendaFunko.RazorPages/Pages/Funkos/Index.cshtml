@@ -33,7 +33,10 @@
                    placeholder="Buscar por nombre..." />
             <button type="submit" class="btn btn-primary" title="Buscar">🔍</button>
         </form>
-        <a asp-page="/Funkos/Crear" class="btn btn-success">+ Crear</a>
+        @if (User.IsInRole(Roles.Admin))
+        {
+            <a asp-page="/Funkos/Crear" class="btn btn-success">+ Crear</a>
+        }
     </div>
 
     @if (Model.Funkos.Count == 0)
@@ -69,15 +72,18 @@
                             </div>
                             </div>
                         </a>
-                        <div class="card-footer bg-transparent border-0 d-flex gap-2">
-                            @* Enlaces de edición: el Id viaja como segmento de la ruta de la página. *@
-                            <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id"
-                               class="btn btn-primary btn-sm flex-fill">Editar</a>
+                        @if (User.IsInRole(Roles.Admin))
+                        {
+                            <div class="card-footer bg-transparent border-0 d-flex gap-2">
+                                @* Enlaces de edición: el Id viaja como segmento de la ruta de la página. *@
+                                <a asp-page="/Funkos/Editar" asp-route-id="@funko.Id"
+                                   class="btn btn-primary btn-sm flex-fill">Editar</a>
 
-                            <a asp-page="/Funkos/Eliminar" asp-route-id="@funko.Id"
-                               class="btn btn-outline-danger btn-sm flex-fill"
-                               data-testid="boton-eliminar">Eliminar</a>
-                        </div>
+                                <a asp-page="/Funkos/Eliminar" asp-route-id="@funko.Id"
+                                   class="btn btn-outline-danger btn-sm flex-fill"
+                                   data-testid="boton-eliminar">Eliminar</a>
+                            </div>
+                        }
                     </div>
                 </div>
             }
