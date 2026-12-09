@@ -24,6 +24,7 @@
         <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
         <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
         <PackageVersion Include="Moq" Version="4.20.72"/>
+        <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.11" />
 
         <!-- test -->
         <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />

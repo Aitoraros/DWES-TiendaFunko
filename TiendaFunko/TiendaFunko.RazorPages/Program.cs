@@ -1,13 +1,36 @@
+using Microsoft.AspNetCore.Identity;
 using TiendaFunko.Services;
+using TiendaFunko.Shared.Entity;
 using TiendaFunko.Shared.Infrastructures;
+using TiendaFunko.Shared.Models;
+using TiendaFunko.Shared.Seed;
 using TiendaFunko.Shared.Services.Funkos;
 using TiendaFunko.Shared.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options => {
+    options.Conventions.AuthorizeFolder("/Funkos");
+    options.Conventions.AllowAnonymousToPage("/Funkos/Index");
+    options.Conventions.AllowAnonymousToPage("/Funkos/Detalles");
+});
 builder.Services.AddDatabase(builder.Configuration);
+builder.Services.AddIdentity<AppUser, IdentityRole<long>>(options => {
+        options.Password.RequiredLength = 8;
+        options.Password.RequireDigit = true;
+        options.Password.RequireNonAlphanumeric = true;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+        options.User.RequireUniqueEmail = true;
+    })
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options => {
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 builder.Services.AddServices(builder.Configuration);
 builder.Services.AddValidation();
 builder.Services.AddSingleton<FunkoImageStorage>();
@@ -19,6 +42,15 @@ builder.Services.AddHttpClient<IFunkoService, FunkoApiService>(client => {
 });
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope()) {
+    var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
+    var db = services.GetRequiredService<AppDbContext>();
+
+    await db.Database.EnsureCreatedAsync();
+    await UserRoleSeeder.SeedIdentityAsync(services, logger);
+}
 
 // Las imágenes se guardan en wwwroot/images/funkos y las sirve el static files por defecto.
 Directory.CreateDirectory(Path.Combine(app.Environment.WebRootPath, "images", "funkos"));
@@ -34,6 +66,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
