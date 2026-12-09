@@ -39,6 +39,21 @@ public class FunkoController(IFunkoService funkoService) : ControllerBase
     }
 
     /// <summary>
+    /// Registra una visita al Funko y devuelve sus datos actualizados.
+    /// </summary>
+    /// <param name="id">Identificador numérico del Funko</param>
+    [HttpPost("{id:long}/visita")]
+    [ProducesResponseType(typeof(ResponseFunkoDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RegisterVisit(long id)
+    {
+        var result = await funkoService.RegisterVisitAsync(id);
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : result.Error.ToHttpResult();
+    }
+
+    /// <summary>
     /// Crea un nuevo Funko en el catálogo.
     /// </summary>
     /// <param name="dto">Datos para la creación del Funko</param>

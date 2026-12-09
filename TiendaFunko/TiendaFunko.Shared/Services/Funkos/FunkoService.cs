@@ -80,6 +80,27 @@ public class FunkoService(
         return Result.Success<ResponseFunkoDto, DomainError>(respuesta);
     }
 
+    public async Task<Result<ResponseFunkoDto, DomainError>> RegisterVisitAsync(long id) {
+        logger.LogInformation("Registrando visita al funko {Id}", id);
+
+        var funko = await funkoRepository.IncrementVisitsAsync(id);
+        if (funko is null) {
+            logger.LogWarning("Funko {Id} no encontrado al registrar visita", id);
+            return Result.Failure<ResponseFunkoDto, DomainError>(ModelErrors.NotFound(id.ToString()));
+        }
+
+        var proveedor = await proveedorRepository.GetByIdAsync(funko.ProveedorId);
+        if (proveedor is null) {
+            logger.LogWarning("El proveedor {ProveedorId} del funko {Id} no existe", funko.ProveedorId, id);
+            return Result.Failure<ResponseFunkoDto, DomainError>(ModelErrors.ProveedorNotFound(funko.ProveedorId));
+        }
+
+        // la caché de GetById ya no es válida
+        await cache.RemoveAsync(CacheKey(id));
+
+        return Result.Success<ResponseFunkoDto, DomainError>(funko.ToResponseDto(proveedor));
+    }
+
     public async Task<Result<ResponseFunkoDto, DomainError>> GetByNameAsync(string nombre) {
         logger.LogInformation("Obteniendo funko por nombre {Nombre}", nombre);
 

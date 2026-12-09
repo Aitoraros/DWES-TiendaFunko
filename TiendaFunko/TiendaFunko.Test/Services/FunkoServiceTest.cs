@@ -86,8 +86,7 @@ public class FunkoServiceTest {
             funkoSinProveedor.ProveedorId = "672f1a8b3c9d4e5f6a7b8c9f";
 
             _funkoRepo.Setup(r => r.GetAllAsync()).ReturnsAsync([funkoValido, funkoSinProveedor]);
-            _proveedorRepo.Setup(r => r.GetByIdAsync(ProveedorId)).ReturnsAsync(CrearProveedor());
-            _proveedorRepo.Setup(r => r.GetByIdAsync(funkoSinProveedor.ProveedorId)).ReturnsAsync((Proveedor?)null);
+            _proveedorRepo.Setup(r => r.GetAllAsync()).ReturnsAsync([CrearProveedor()]);
 
             // act
             var resultado = await _service.GetAllAsync();
@@ -102,7 +101,7 @@ public class FunkoServiceTest {
         public async Task GetByIdAsync_EnCache_DevuelveCacheSinConsultarRepositorios() {
             // arrange
             var dtoCacheado = new ResponseFunkoDto(
-                1, "Luffy", 19.99m, 10, "/images/default-image.jpg",
+                1, "Luffy", 19.99m, 10, 0, "/images/default-image.jpg",
                 null!, null!, DateTime.UtcNow, null);
             _cache.Setup(c => c.GetAsync<ResponseFunkoDto>("funko:1", It.IsAny<CancellationToken>()))
                 .ReturnsAsync(dtoCacheado);
@@ -131,6 +130,25 @@ public class FunkoServiceTest {
             resultado.IsSuccess.Should().BeTrue();
             resultado.Value.Nombre.Should().Be("Luffy");
             _cache.Verify(c => c.SetAsync("funko:1", It.IsAny<ResponseFunkoDto>(), null, It.IsAny<CancellationToken>()), Times.Once);
+        }
+
+        [Test]
+        public async Task RegisterVisitAsync_FunkoExiste_IncrementaYDevuelveDtoActualizado() {
+            // arrange
+            var funko = CrearFunko(1);
+            funko.Visitas = 4;
+            _funkoRepo.Setup(r => r.IncrementVisitsAsync(1)).ReturnsAsync(funko);
+            _proveedorRepo.Setup(r => r.GetByIdAsync(ProveedorId)).ReturnsAsync(CrearProveedor());
+            _cache.Setup(c => c.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
+                .Returns(Task.CompletedTask);
+
+            // act
+            var resultado = await _service.RegisterVisitAsync(1);
+
+            // assert
+            resultado.IsSuccess.Should().BeTrue();
+            resultado.Value.Visitas.Should().Be(4);
+            _cache.Verify(c => c.RemoveAsync("funko:1", It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Test]

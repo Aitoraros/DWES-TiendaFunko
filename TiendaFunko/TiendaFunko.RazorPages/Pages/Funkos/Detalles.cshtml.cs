@@ -11,7 +11,7 @@ public class DetallesModel(IFunkoService service) : PageModel
 
     public async Task<IActionResult> OnGetAsync(long id)
     {
-        var result = await service.GetByIdAsync(id);
+        var result = await service.RegisterVisitAsync(id);
         if (result.IsFailure)
         {
             return NotFound();

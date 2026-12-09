@@ -58,6 +58,26 @@ public class FunkoApiService(HttpClient http) : IFunkoService
             : Result.Success<ResponseFunkoDto, DomainError>(funko);
     }
 
+    public async Task<Result<ResponseFunkoDto, DomainError>> RegisterVisitAsync(long id)
+    {
+        var sent = await SendAsync(() => http.PostAsync($"api/funko/{id}/visita", null));
+        if (sent.IsFailure)
+        {
+            return Result.Failure<ResponseFunkoDto, DomainError>(sent.Error);
+        }
+
+        var response = sent.Value;
+        if (!response.IsSuccessStatusCode)
+        {
+            return await ToErrorAsync<ResponseFunkoDto>(response, id.ToString());
+        }
+
+        var funko = await response.Content.ReadFromJsonAsync<ResponseFunkoDto>(JsonOptions);
+        return funko is null
+            ? Result.Failure<ResponseFunkoDto, DomainError>(ModelErrors.NotFound(id.ToString()))
+            : Result.Success<ResponseFunkoDto, DomainError>(funko);
+    }
+
     public async Task<Result<ResponseFunkoDto, DomainError>> GetByNameAsync(string nombre)
     {
         // la API no tiene endpoint por nombre: se filtra sobre el listado

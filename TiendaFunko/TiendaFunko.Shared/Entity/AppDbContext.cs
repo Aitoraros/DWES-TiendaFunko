@@ -60,6 +60,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(f => f.Stock)
                 .IsRequired();
 
+            e.Property(f => f.Visitas)
+                .IsRequired()
+                .HasDefaultValue(0);
+
             e.Property(f => f.Imagen)
                 .HasMaxLength(255);
             

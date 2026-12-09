@@ -30,6 +30,18 @@ public sealed class FunkosRepository(AppDbContext context) : IFunkosRepository
             .Include(f => f.Categoria)
             .FirstOrDefaultAsync(f => f.Nombre.Trim() == nombre && !f.IsDeleted);
 
+    public async Task<Funko?> IncrementVisitsAsync(long id)
+    {
+        var funko = await context.Funkos
+            .Include(f => f.Categoria)
+            .FirstOrDefaultAsync(f => f.Id == id && !f.IsDeleted);
+        if (funko is null) return null;
+
+        funko.Visitas++;
+        await context.SaveChangesAsync();
+        return funko;
+    }
+
     public async Task<Funko> AddAsync(Funko entity)
     {
         entity.CreatedAt = DateTime.UtcNow;

@@ -14,6 +14,7 @@ public static class FunkoMapper {
             Nombre: funko.Nombre, 
             Precio: funko.Precio, 
             Stock: funko.Stock, 
+            Visitas: funko.Visitas,
             string.IsNullOrWhiteSpace(funko.Imagen) ? DefaultImage : funko.Imagen, 
             ResponseCategoria: funko.Categoria.ToResponseDto(), 
             ResponseProveedor: proveedor.ToResponseDto(), 

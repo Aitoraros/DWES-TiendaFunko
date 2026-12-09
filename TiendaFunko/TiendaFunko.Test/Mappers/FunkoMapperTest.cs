@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using MongoDB.Bson;
 using TiendaFunko.Shared.Dtos.Funkos;
 using TiendaFunko.Shared.Mappers;
@@ -37,6 +37,7 @@ public class FunkoMapperTest {
                 Nombre = "Iron Man",
                 Precio = 19.99m,
                 Stock = 10,
+                Visitas = 3,
                 Imagen = "/images/iron-man.png",
                 CategoriaId = _categoria.Id,
                 Categoria = _categoria,
@@ -59,6 +60,7 @@ public class FunkoMapperTest {
             res.Nombre.Should().Be("Iron Man");
             res.Precio.Should().Be(19.99m);
             res.Stock.Should().Be(10);
+            res.Visitas.Should().Be(3);
             res.Imagen.Should().Be("/images/iron-man.png");
             res.CreatedAt.Should().Be(_funko.CreatedAt);
             res.UpdatedAt.Should().Be(_funko.UpdatedAt);

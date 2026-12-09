@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TiendaFunko.Shared.Models;
@@ -20,6 +20,8 @@ public class Funko {
     
     [Required]
     public int Stock { get; set; }
+
+    public int Visitas { get; set; }
     
     public string? Imagen { get; set; }
     
