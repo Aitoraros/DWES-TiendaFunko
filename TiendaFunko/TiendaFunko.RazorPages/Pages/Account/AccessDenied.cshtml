@@ -1,0 +1,15 @@
+@page "/Account/AccessDenied"
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="alert alert-danger shadow-sm" role="alert">
+            <h4 class="alert-heading">Acceso Denegado</h4>
+            <p>No tienes permisos suficientes para acceder a esta sección de la tienda.</p>
+            <hr>
+            <a asp-page="/Funkos/Index" class="btn btn-outline-danger">Volver al catálogo</a>
+        </div>
+    </div>
+</div>

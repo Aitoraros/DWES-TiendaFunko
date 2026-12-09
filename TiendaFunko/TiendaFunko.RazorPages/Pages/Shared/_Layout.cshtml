@@ -1,7 +1,7 @@
 @using TiendaFunko.Shared.Repositories.Categorias
 @inject ICategoriaRepository CategoriaRepository
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -35,6 +35,35 @@
                     <li class="nav-item">
                         <a class="nav-link" asp-area="" asp-page="/AcercaDe">Acerca de</a>
                     </li>
+                </ul>
+
+                <ul class="navbar-nav align-items-sm-center">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                👤 <b>@User.Identity.Name</b>
+                                @if (User.IsInRole("ADMIN"))
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">Admin</span>
+                                }
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" asp-area="" asp-page="/Account/Logout" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger btn-sm ms-sm-2">Cerrar sesión</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Account/Login">Iniciar sesión</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Account/Registro">Registrarse</a>
+                        </li>
+                    }
                 </ul>
             </div>
         </div>
