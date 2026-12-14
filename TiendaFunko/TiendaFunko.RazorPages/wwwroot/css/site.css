@@ -135,6 +135,29 @@ body {
   filter: invert(1);
 }
 
+.funko-navbar .dropdown-menu {
+  background-color: #1c0c4f;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.funko-navbar .dropdown-item {
+  color: #fff;
+}
+
+.funko-navbar .dropdown-item:hover,
+.funko-navbar .dropdown-item:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.funko-navbar .dropdown-header {
+  color: #cbbcf5;
+}
+
+.funko-navbar .dropdown-divider {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
 .funko-footer {
   background-color: #38217e;
   color: #fff;

@@ -1,0 +1,63 @@
+@page
+@model TiendaFunko.Pages.Account.PerfilModel
+@{
+    ViewData["Title"] = "Mi perfil";
+
+    var iniciales = $"{(Model.Usuario?.Nombre.FirstOrDefault() ?? '?')}{(Model.Usuario?.Apellidos.FirstOrDefault() ?? '?')}".ToUpper();
+    var esAdmin = User.IsInRole(TiendaFunko.Shared.Security.Roles.Admin);
+}
+
+<div class="container py-4" style="max-width: 640px; color: white">
+    <h1 class="h3 mb-4">Mi perfil</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body text-center py-4">
+            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                 style="width: 96px; height: 96px; font-size: 2rem; font-weight: 700;">
+                @iniciales
+            </div>
+
+            <h2 class="h4 mb-1">
+                @Model.Usuario?.Nombre @Model.Usuario?.Apellidos
+                @if (esAdmin)
+                {
+                    <span class="badge bg-warning text-dark align-middle">Admin</span>
+                }
+            </h2>
+            <p class="text-muted mb-4">@Model.Usuario?.Email</p>
+
+            <div class="row text-start g-3">
+                <div class="col-sm-6">
+                    <div class="border rounded p-3 h-100">
+                        <small class="text-muted d-block">Nombre</small>
+                        <span class="fw-semibold">@Model.Usuario?.Nombre</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="border rounded p-3 h-100">
+                        <small class="text-muted d-block">Apellidos</small>
+                        <span class="fw-semibold">@Model.Usuario?.Apellidos</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="border rounded p-3 h-100">
+                        <small class="text-muted d-block">Correo electrónico</small>
+                        <span class="fw-semibold">@Model.Usuario?.Email</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="border rounded p-3 h-100">
+                        <small class="text-muted d-block">Rol</small>
+                        <span class="fw-semibold">@(esAdmin ? "Administrador" : "Usuario")</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="border rounded p-3 h-100">
+                        <small class="text-muted d-block">Miembro desde</small>
+                        <span class="fw-semibold">@Model.Usuario?.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

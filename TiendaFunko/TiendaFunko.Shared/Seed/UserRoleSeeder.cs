@@ -40,8 +40,8 @@ public static class UserRoleSeeder
             logger,
             email: "admin@admin.com",
             password: "Admin123@",
-            nombre: "Administrador",
-            apellido: "Dios",
+            nombre: "Admin",
+            apellido: "Jose Luis",
             role: Roles.Admin
         );
 
