@@ -1,4 +1,5 @@
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 ca-certificates && rm -rf /var/lib/apt/lists/*
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
@@ -7,7 +8,6 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
-# Copiar toda la carpeta de la solución para evitar errores de rutas o archivos faltantes
 COPY TiendaFunko/ ./TiendaFunko/
 
 RUN dotnet restore "TiendaFunko/TiendaFunko.Api/TiendaFunko.Api.csproj"
