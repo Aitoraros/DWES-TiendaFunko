@@ -19,7 +19,6 @@
         <PackageReference Include="Testcontainers.MongoDb" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
         <PackageReference Include="Moq"/>
-        <PackageReference Include="Microsoft.Playwright.NUnit" />
     </ItemGroup>
 
     <ItemGroup>
