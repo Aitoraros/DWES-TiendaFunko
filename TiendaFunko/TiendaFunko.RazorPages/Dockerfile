@@ -7,16 +7,15 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
-COPY Directory.Build.props Directory.Packages.props ./
-COPY TiendaFunko.Shared/TiendaFunko.Shared.csproj TiendaFunko.Shared/
-COPY TiendaFunko.RazorPages/TiendaFunko.RazorPages.csproj TiendaFunko.RazorPages/
-RUN dotnet restore "TiendaFunko.RazorPages/TiendaFunko.RazorPages.csproj"
+# Copiar toda la carpeta de la solución para evitar errores de rutas o archivos faltantes
+COPY TiendaFunko/ ./TiendaFunko/
 
-COPY . .
-WORKDIR "/src/TiendaFunko.RazorPages"
-RUN dotnet publish "./TiendaFunko.RazorPages.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet restore "TiendaFunko/TiendaFunko.Api/TiendaFunko.Api.csproj"
+
+WORKDIR "/src/TiendaFunko/TiendaFunko.Api"
+RUN dotnet publish "./TiendaFunko.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=build /app/publish .
-ENTRYPOINT ["dotnet", "TiendaFunko.RazorPages.dll"]
+ENTRYPOINT ["dotnet", "TiendaFunko.Api.dll"]
