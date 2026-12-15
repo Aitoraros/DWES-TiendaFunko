@@ -78,6 +78,9 @@
             <form asp-page="/Carrito/Index" asp-page-handler="Vaciar" method="post">
                 <button type="submit" class="btn btn-outline-danger" data-testid="boton-vaciar">Vaciar carrito</button>
             </form>
+            <form asp-page="/Carrito/Index" asp-page-handler="Comprar" method="post">
+                <button type="submit" class="btn btn-success" data-testid="boton-comprar">Comprar todo</button>
+            </form>
             <a asp-page="/Funkos/Index" class="btn btn-outline-info">Seguir comprando</a>
         </div>
     }

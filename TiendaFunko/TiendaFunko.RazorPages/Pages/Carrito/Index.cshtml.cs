@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using TiendaFunko.Shared.Dtos.Funkos;
 using TiendaFunko.Shared.Models.Cart;
 using TiendaFunko.Shared.Security;
 using TiendaFunko.Shared.Services.Cart;
@@ -46,9 +47,78 @@ public class IndexModel(ICartService carrito, IFunkoService servicio) : PageMode
             return LocalRedirect(destino);
         }
 
-        var linea = carrito.Add(result.Value);
+        var funko = result.Value;
+        var enCarrito = carrito.GetLines().FirstOrDefault(l => l.FunkoId == funko.Id)?.Cantidad ?? 0;
+        if (enCarrito + 1 > funko.Stock)
+        {
+            TempData["Error"] = $"\"{funko.Nombre}\" solo tiene {funko.Stock} unidades en stock";
+            return LocalRedirect(destino);
+        }
+
+        var linea = carrito.Add(funko);
         TempData["Mensaje"] = $"\"{linea.Nombre}\" se ha añadido al carrito";
         return LocalRedirect(destino);
+    }
+
+    /// <summary>
+    /// Compra el carrito entero: por cada línea descuenta del catálogo las unidades
+    /// que hay en el carrito. Si a un funko se le queda el stock a cero se borra
+    /// del catálogo (la API hace borrado lógico); si le queda stock se actualiza.
+    /// Las líneas compradas se quitan del carrito; si alguna falla se avisa pero
+    /// el resto se procesa igual.
+    /// </summary>
+    /// <returns>Redirect al carrito con el resumen en TempData.</returns>
+    public async Task<IActionResult> OnPostComprarAsync()
+    {
+        var lineas = carrito.GetLines();
+        var compradas = 0;
+        var fallos = new List<string>();
+
+        foreach (var linea in lineas)
+        {
+            var result = await servicio.GetByIdAsync(linea.FunkoId);
+            if (result.IsFailure)
+            {
+                fallos.Add(linea.Nombre);
+                continue;
+            }
+
+            var funko = result.Value;
+            var nuevoStock = funko.Stock - linea.Cantidad;
+            if (nuevoStock < 0)
+            {
+                fallos.Add($"{linea.Nombre} (solo quedan {funko.Stock})");
+                continue;
+            }
+
+            var ok = nuevoStock == 0
+                ? (await servicio.DeleteAsync(funko.Id)).IsSuccess
+                : (await servicio.UpdateAsync(funko.Id, new UpdateFunkoDto(
+                    funko.Nombre, funko.Precio, nuevoStock,
+                    funko.ResponseCategoria.Id, funko.ResponseProveedor.Id,
+                    funko.Imagen))).IsSuccess;
+
+            if (ok)
+            {
+                carrito.Remove(linea.FunkoId);
+                compradas++;
+            }
+            else
+            {
+                fallos.Add(linea.Nombre);
+            }
+        }
+
+        if (compradas > 0)
+        {
+            TempData["Mensaje"] = $"Has comprado {compradas} {(compradas == 1 ? "funko" : "funkos")}";
+        }
+        if (fallos.Count > 0)
+        {
+            TempData["Error"] = $"No se pudo comprar: {string.Join(", ", fallos)}";
+        }
+
+        return RedirectToPage();
     }
 
     /// <summary>
