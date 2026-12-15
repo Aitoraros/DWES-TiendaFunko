@@ -10,6 +10,12 @@ using TiendaFunko.Shared.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Render inyecta la variable PORT; en local se usa el puerto de launchSettings
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(port)) {
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 // Add services to the container.
 builder.Services.AddRazorPages(options => {
     options.Conventions.AuthorizeFolder("/Funkos");

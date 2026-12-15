@@ -1,0 +1,32 @@
+services:
+  # API REST (los funkos se consumen desde aquí)
+  - type: web
+    name: tiendafunko-api
+    runtime: docker
+    dockerfilePath: ./TiendaFunko.Api/Dockerfile
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__Postgres
+        sync: false
+      - key: ConnectionStrings__Mongo
+        sync: false
+      - key: Cors__AllowedOrigins
+        sync: false
+
+  # Sitio web Razor Pages
+  - type: web
+    name: tiendafunko-web
+    runtime: docker
+    dockerfilePath: ./TiendaFunko.RazorPages/Dockerfile
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__Postgres
+        sync: false
+      - key: ConnectionStrings__Mongo
+        sync: false
+      - key: ApiBaseUrl
+        sync: false
