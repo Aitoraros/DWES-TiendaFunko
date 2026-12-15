@@ -1,5 +1,6 @@
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS base
 RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app/wwwroot/images/funkos && chown -R $APP_UID:$APP_UID /app
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
@@ -17,5 +18,5 @@ RUN dotnet publish "./TiendaFunko.RazorPages.csproj" -c $BUILD_CONFIGURATION -o 
 
 FROM base AS final
 WORKDIR /app
-COPY --from=build /app/publish .
+COPY --from=build --chown=$APP_UID:$APP_UID /app/publish .
 ENTRYPOINT ["dotnet", "TiendaFunko.RazorPages.dll"]
