@@ -1,17 +1,18 @@
 using FluentAssertions;
 using Microsoft.Playwright;
 
-namespace TiendaFunko.Test.E2E.Account;
+namespace TiendaFunko.Test.E2E;
 
 /// <summary>
-/// Prueba grabada en vídeo del flujo de registro e inicio de sesión:
-/// crea una cuenta nueva, inicia sesión automáticamente, añade un funko al
-/// carrito y muestra el carrito. El vídeo queda en bin/.../videos/LoginFlujo.webm
-/// para usarlo en la presentación.
+/// test que graba un vídeo del flujo de registro y compra:
+/// crea una cuenta nueva, entra al catálogo, añade un funko al carrito
+/// y enseña el carrito. el vídeo queda en bin/.../videos/LoginFlujo.webm
+/// para poder ponerlo en la presentación.
 /// </summary>
 [TestFixture]
 public class LoginVideoTests
 {
+    // para no estas escribiendo lo mismo todo el rato
     private const string Url = "http://localhost:5094";
 
     private IPlaywright _playwright = null!;
@@ -22,9 +23,11 @@ public class LoginVideoTests
     [SetUp]
     public async Task SetUp()
     {
+        // creo la carpeta donde voy a guardar los vídeos
         var videosDir = Path.Combine(AppContext.BaseDirectory, "videos");
         Directory.CreateDirectory(videosDir);
 
+        // arranco playwright con chromium y le pido que grabe vídeo en 720p
         _playwright = await Playwright.CreateAsync();
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
@@ -42,8 +45,9 @@ public class LoginVideoTests
     [TearDown]
     public async Task TearDown()
     {
+        // cierro el contexto para que el vídeo se guarde
         var video = _page.Video;
-        await _context.CloseAsync();   // cierra el contexto y cierra el vídeo
+        await _context.CloseAsync();
         await _browser.CloseAsync();
         _playwright.Dispose();
 
@@ -59,37 +63,39 @@ public class LoginVideoTests
     [Test]
     public async Task Registro_Login_AnadirAlCarrito_GrabaVideo()
     {
-        var email = $"funko.e2e.{Guid.NewGuid():N}@test.dev";
-        const string password = "Funko#2026!";
+        // genero un email nuevo cada vez para que el registro no choque con usuarios anteriores
+        var email = $"megustanlospepinosgordosdeleganes.{Guid.NewGuid():N}@test.dev";
+        const string password = "Megustanlospepinosgordosdeleganes123@";
 
-        // 1. Registro: el formulario crea la cuenta y cierra sesión automáticamente
+        // voy a registro y relleno el formulario; al registrarse entra solo a la tienda
         await _page.GotoAsync($"{Url}/Account/Registro");
         await _page.Locator("input[name='Input.Nombre']").FillAsync("Funko");
         await _page.Locator("input[name='Input.Apellidos']").FillAsync("E2E");
         await _page.Locator("input[name='Input.Email']").FillAsync(email);
         await _page.Locator("input[name='Input.Password']").FillAsync(password);
         await _page.Locator("input[name='Input.ConfirmPassword']").FillAsync(password);
-        await Task.Delay(800); // pausa para que se vea en el vídeo
         await _page.GetByRole(AriaRole.Button, new() { Name = "Registrarse" }).ClickAsync();
         await _page.WaitForURLAsync("**/funkos");
 
-        // 2. Catálogo ya autenticado: el botón "Añadir" solo aparece con sesión
+        // ya estoy dentro: el catálogo muestra el botón de añadir solo si hay sesión
         await _page.Locator("[data-testid='tabla-productos']").WaitForAsync();
         (await _page.Locator("[data-testid^='anadir-']").CountAsync())
             .Should().BeGreaterThan(0, "con sesión los funkos muestran el botón de añadir");
+        // hago una pausa para que en el vídeo se aprecie el catálogo
         await Task.Delay(1200);
 
-        // 3. Añadir el primer funko al carrito (vuelve al catálogo con aviso)
+        // añado el primer funko al carrito (la app me devuelve al catálogo con un aviso)
         await _page.Locator("[data-testid^='anadir-']").First.ClickAsync();
         await Task.Delay(1200);
 
-        // 4. Abrir el carrito y comprobar la línea y el total
+        // abro el carrito y compruebo que la línea y el total están ahí
         await _page.GotoAsync($"{Url}/carrito");
         await _page.Locator("[data-testid='tabla-carrito']").WaitForAsync();
         (await _page.Locator("[data-testid='linea-carrito']").CountAsync())
             .Should().BeGreaterThan(0, "el funko añadido tiene que aparecer en el carrito");
         (await _page.Locator("[data-testid='total-carrito']").InnerTextAsync())
             .Should().Contain("Total:");
-        await Task.Delay(2000); // plano final del vídeo
+        // dejo el carrito un momento en pantalla para que se vea bien en el vídeo
+        await Task.Delay(2000);
     }
 }
