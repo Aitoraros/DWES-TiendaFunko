@@ -166,3 +166,75 @@ body {
 .funko-footer a {
   color: #fff;
 }
+
+/* Tema claro: fondo lila muy clarito y textos en negro.
+   El navbar y el footer se quedan oscuros a propósito. */
+html[data-theme="light"] body {
+  background-color: #f3efff;
+  color: #000;
+}
+
+html[data-theme="light"] .funko-titulo,
+html[data-theme="light"] .funko-num,
+html[data-theme="light"] .texto-blanco {
+  color: #000;
+}
+
+html[data-theme="light"] .funko-card {
+  box-shadow: 0 2px 8px rgba(70, 48, 136, 0.12);
+}
+
+html[data-theme="light"] .funko-card-precio {
+  color: #1b6ec2;
+}
+
+/* En modo claro navbar y footer pasan a un lila más oscuro que el fondo */
+html[data-theme="light"] .funko-navbar {
+  background-color: #b79ae8 !important;
+}
+
+html[data-theme="light"] .funko-navbar .dropdown-menu {
+  background-color: #b79ae8;
+}
+
+html[data-theme="light"] .funko-footer {
+  background-color: #a98ade;
+  color: #000;
+}
+
+html[data-theme="light"] .funko-footer a {
+  color: #000;
+}
+
+/* Textos del navbar en negro sobre el lila claro */
+html[data-theme="light"] .funko-navbar .navbar-brand,
+html[data-theme="light"] .funko-navbar .nav-link {
+  color: #000 !important;
+}
+
+html[data-theme="light"] .funko-navbar .nav-link:hover,
+html[data-theme="light"] .funko-navbar .nav-link:focus {
+  color: #3d2a6e !important;
+}
+
+html[data-theme="light"] .funko-navbar .dropdown-menu {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="light"] .funko-navbar .dropdown-item {
+  color: #000;
+}
+
+html[data-theme="light"] .funko-navbar .dropdown-item:hover,
+html[data-theme="light"] .funko-navbar .dropdown-item:focus {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #000;
+}
+
+html[data-theme="light"] .funko-navbar .dropdown-header {
+  color: #4a3570;
+}
+
+html[data-theme="light"] .funko-navbar .dropdown-divider {
+  border-top-color: rgba(0, 0, 0, 0.15);
+}

@@ -2,11 +2,15 @@
 @inject ICategoriaRepository CategoriaRepository
 @inject TiendaFunko.Shared.Services.Cart.ICartService Carrito
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"]</title>
+    <script>
+        // Aplica el tema guardado antes de pintar para evitar el parpadeo.
+        document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    </script>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
@@ -50,6 +54,12 @@
                     var unidadesCarrito = User.IsInRole(Roles.User) ? Carrito.TotalUnits : 0;
                 }
                 <ul class="navbar-nav align-items-sm-center">
+                    <li class="nav-item">
+                        <button type="button" id="btnTema" class="btn btn-link nav-link" title="Cambiar tema"
+                                aria-label="Cambiar tema de claro a oscuro">
+                            <span id="iconoTema">☀️</span>
+                        </button>
+                    </li>
                     @* El carrito se muestra a todo el mundo menos al admin: el anónimo
                        entra y la página le pide iniciar sesión. *@
                     @if (!User.IsInRole(Roles.Admin))
