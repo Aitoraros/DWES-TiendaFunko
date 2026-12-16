@@ -38,6 +38,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope()) {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     var dbMongo = scope.ServiceProvider.GetRequiredService<AppMongoDbContext>();
+    if (Environment.GetEnvironmentVariable("RESET_DB") == "true") {
+        await db.Database.EnsureDeletedAsync();
+    }
     await db.Database.EnsureCreatedAsync();
     await DbSeeder.SeedAsync(db, dbMongo);
 }

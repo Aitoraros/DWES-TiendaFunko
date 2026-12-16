@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using TiendaFunko.Shared.DataUsers;
 using TiendaFunko.Shared.Models;
 using TiendaFunko.Shared.Security;
 using static System.String;
@@ -39,7 +40,7 @@ public static class UserRoleSeeder
             userManager,
             logger,
             email: "admin@admin.com",
-            password: "Admin123@",
+            password: DefaultPasswords.AdminPassword,
             nombre: "Admin",
             apellido: "Jose Luis",
             role: Roles.Admin
@@ -50,7 +51,7 @@ public static class UserRoleSeeder
             userManager,
             logger,
             email: "user@user.com",
-            password: "User123@",
+            password: DefaultPasswords.UserPassword,
             nombre: "Usuario",
             apellido: "Normal",
             role: Roles.User
