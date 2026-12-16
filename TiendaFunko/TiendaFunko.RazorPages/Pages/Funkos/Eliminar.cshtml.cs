@@ -9,7 +9,7 @@ using TiendaFunko.Shared.Security;
 namespace TiendaFunko.Pages.Funkos;
 
 [Authorize(Roles = Roles.Admin)]
-public class EliminarModel(IFunkoService service, FunkoImageStorage imageStorage) : PageModel
+public class EliminarModel(IFunkoService service, IFunkoImageStorage imageStorage) : PageModel
 {
     public ResponseFunkoDto Funko { get; private set; } = null!;
 

@@ -17,7 +17,7 @@ public class EditarModel(
     IFunkoService service,
     ICategoriaRepository categoriaRepository,
     IProveedorRepository proveedorRepository,
-    FunkoImageStorage imageStorage) : PageModel
+    IFunkoImageStorage imageStorage) : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public long Id { get; set; }

@@ -17,7 +17,7 @@ public class CrearModel(
     IFunkoService service,
     ICategoriaRepository categoriaRepository,
     IProveedorRepository proveedorRepository,
-    FunkoImageStorage imageStorage) : PageModel
+    IFunkoImageStorage imageStorage) : PageModel
 {
     [BindProperty, Required(ErrorMessage = "El nombre es obligatorio."), MaxLength(100)]
     public string Nombre { get; set; } = string.Empty;

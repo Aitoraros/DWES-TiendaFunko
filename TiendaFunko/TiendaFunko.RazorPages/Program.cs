@@ -1,3 +1,4 @@
+using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
 using TiendaFunko.Services;
 using TiendaFunko.Shared.Entity;
@@ -40,7 +41,19 @@ builder.Services.ConfigureApplicationCookie(options => {
 });
 builder.Services.AddServices(builder.Configuration);
 builder.Services.AddValidation();
-builder.Services.AddSingleton<FunkoImageStorage>();
+
+var cloudinaryUrl = builder.Configuration["Cloudinary:Url"];
+if (!string.IsNullOrEmpty(cloudinaryUrl))
+{
+    var cloudinary = new Cloudinary(cloudinaryUrl) { Api = { Secure = true } };
+    builder.Services.AddSingleton(cloudinary);
+    builder.Services.AddSingleton<IFunkoImageStorage, CloudinaryImageStorage>();
+}
+else
+{
+    // Sin configuración (desarrollo local): disco como hasta ahora
+    builder.Services.AddSingleton<IFunkoImageStorage, FunkoImageStorage>();
+}
 
 // Carrito de la compra en sesión (solo RazorPages)
 builder.Services.AddHttpContextAccessor();

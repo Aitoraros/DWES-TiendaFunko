@@ -9,16 +9,17 @@
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="CloudinaryDotNet" />
         <PackageReference Include="CSharpFunctionalExtensions" />
         <PackageReference Include="FluentAssertions" />
         <PackageReference Include="MailKit" />
         <PackageReference Include="FluentValidation.AspNetCore" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" />
-        <PackageReference Include="MongoDB.Driver"/>
-        <PackageReference Include="MongoDB.EntityFrameworkCore"/>
+        <PackageReference Include="MongoDB.Driver" />
+        <PackageReference Include="MongoDB.EntityFrameworkCore" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
-        <PackageReference Include="Serilog"/>
-        <PackageReference Include="Serilog.Sinks.File"/>
+        <PackageReference Include="Serilog" />
+        <PackageReference Include="Serilog.Sinks.File" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     </ItemGroup>
 

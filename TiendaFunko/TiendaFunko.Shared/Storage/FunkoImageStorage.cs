@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace TiendaFunko.Shared.Storage;
 
-public class FunkoImageStorage(IWebHostEnvironment env)
+public class FunkoImageStorage(IWebHostEnvironment env) : IFunkoImageStorage
 {
     private static readonly HashSet<string> AllowedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
