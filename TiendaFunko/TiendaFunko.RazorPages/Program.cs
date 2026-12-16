@@ -1,6 +1,7 @@
 using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using TiendaFunko.Infrastructures;
 using TiendaFunko.Identity;
 using TiendaFunko.Services;
 using TiendaFunko.Shared.Entity;
@@ -24,7 +25,9 @@ builder.Services.AddRazorPages(options => {
     options.Conventions.AuthorizeFolder("/Funkos");
     options.Conventions.AllowAnonymousToPage("/Funkos/Index");
     options.Conventions.AllowAnonymousToPage("/Funkos/Detalles");
-});
+})
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
 builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddIdentity<AppUser, IdentityRole<long>>(options => {
         options.Password.RequiredLength = 8;
@@ -112,6 +115,14 @@ if (!app.Environment.IsDevelopment()) {
 }
 
 app.UseHttpsRedirection();
+
+app.UseAppLocalization();
+
+app.UseRouting();
+
+app.UseSession();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.UseRouting();
 
