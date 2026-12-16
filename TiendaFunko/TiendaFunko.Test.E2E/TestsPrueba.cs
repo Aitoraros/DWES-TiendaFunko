@@ -93,14 +93,16 @@ public class TestsPrueba : PageTest
     }
 
     [Test]
-    public async Task Carrito_SinSesion_RedirigeAlLogin()
+    public async Task Carrito_SinSesion_MuestraAvisoDeLogin()
     {
-        // el carrito pide sesión, así que sin login debería mandarme al login
+        // el carrito es público: el anónimo entra pero ve el aviso para iniciar sesión
         await Page.GotoAsync($"{Url}/carrito");
 
-        // compruebo que la url es la del login y que veo el campo de contraseña
-        Page.Url.Should().Contain("/Account/Login", "el carrito está protegido por [Authorize]");
-        await Expect(Page.Locator("input[type='password']")).ToBeVisibleAsync();
+        // la url sigue siendo la del carrito (no redirige al login)
+        Page.Url.Should().Contain("/carrito", "el carrito ya no está protegido por [Authorize]");
+
+        // y se muestra el mensaje invitando a iniciar sesión
+        await Expect(Page.GetByText("Inicia sesión para ver y usar tu carrito.")).ToBeVisibleAsync();
     }
 
     [Test]

@@ -23,11 +23,9 @@ public class LoginVideoTests
     [SetUp]
     public async Task SetUp()
     {
-        // creo la carpeta donde voy a guardar los vídeos
         var videosDir = Path.Combine(AppContext.BaseDirectory, "videos");
         Directory.CreateDirectory(videosDir);
 
-        // arranco playwright con chromium y le pido que grabe vídeo en 720p
         _playwright = await Playwright.CreateAsync();
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
@@ -39,13 +37,26 @@ public class LoginVideoTests
             RecordVideoSize = new RecordVideoSize { Width = 1280, Height = 720 },
             ViewportSize = new ViewportSize { Width = 1280, Height = 720 }
         });
+
+        // 1. Iniciar grabación de traza interactiva
+        await _context.Tracing.StartAsync(new TracingStartOptions
+        {
+            Screenshots = true,
+            Snapshots = true,
+            Sources = true
+        });
+
         _page = await _context.NewPageAsync();
     }
 
     [TearDown]
     public async Task TearDown()
     {
-        // cierro el contexto para que el vídeo se guarde
+        // 2. Guardar la traza antes de cerrar el contexto
+        var tracePath = Path.Combine(AppContext.BaseDirectory, "traces", "LoginFlujo.zip");
+        Directory.CreateDirectory(Path.GetDirectoryName(tracePath)!);
+        await _context.Tracing.StopAsync(new TracingStopOptions { Path = tracePath });
+
         var video = _page.Video;
         await _context.CloseAsync();
         await _browser.CloseAsync();
