@@ -1,5 +1,6 @@
 using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using TiendaFunko.Services;
 using TiendaFunko.Shared.Entity;
 using TiendaFunko.Shared.Infrastructures;
@@ -34,6 +35,12 @@ builder.Services.AddIdentity<AppUser, IdentityRole<long>>(options => {
     })
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
+
+// Validar el security stamp en cada petición: si el stamp cambia
+// (por ejemplo al rotarlo en el arranque) la cookie queda invalidada al momento.
+builder.Services.Configure<SecurityStampValidatorOptions>(options => {
+    options.ValidationInterval = TimeSpan.Zero;
+});
 
 builder.Services.ConfigureApplicationCookie(options => {
     options.LoginPath = "/Account/Login";
@@ -80,6 +87,16 @@ using (var scope = app.Services.CreateScope()) {
 
     await db.Database.EnsureCreatedAsync();
     await UserRoleSeeder.SeedIdentityAsync(services, logger);
+
+    // Al arrancar se rota el security stamp de todos los usuarios: cualquier cookie
+    // de autenticación emitida antes del reinicio queda invalidada y nadie entra
+    // logueado "por defecto".
+    var userManager = services.GetRequiredService<UserManager<AppUser>>();
+    var usuarios = await userManager.Users.ToListAsync();
+    foreach (var usuario in usuarios)
+    {
+        await userManager.UpdateSecurityStampAsync(usuario);
+    }
 }
 
 // Las imágenes se guardan en wwwroot/images/funkos y las sirve el static files por defecto.
