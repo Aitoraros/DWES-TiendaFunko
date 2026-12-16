@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Catalogo" xml:space="preserve"><value>Catálogo</value></data>
+    <data name="AcercaDe" xml:space="preserve"><value>Acerca de</value></data>
+    <data name="Idioma" xml:space="preserve"><value>Idioma</value></data>
+    <data name="Carrito" xml:space="preserve"><value>Carrito</value></data>
+    <data name="MiCuenta" xml:space="preserve"><value>Mi cuenta</value></data>
+    <data name="MiPerfil" xml:space="preserve"><value>Mi perfil</value></data>
+    <data name="IniciarSesion" xml:space="preserve"><value>Iniciar sesión</value></data>
+    <data name="Registrarse" xml:space="preserve"><value>Registrarse</value></data>
+    <data name="CerrarSesion" xml:space="preserve"><value>Cerrar sesión</value></data>
+    <data name="NuevoFunko" xml:space="preserve"><value>Nuevo Funko</value></data>
+    <data name="VerDetalles" xml:space="preserve"><value>Ver detalles</value></data>
+    <data name="Editar" xml:space="preserve"><value>Editar</value></data>
+    <data name="Eliminar" xml:space="preserve"><value>Eliminar</value></data>
+    <data name="Restaurar" xml:space="preserve"><value>Restaurar</value></data>
+    <data name="AnadirCarrito" xml:space="preserve"><value>Añadir al carrito</value></data>
+    <data name="BuscarPlaceholder" xml:space="preserve"><value>Buscar por nombre...</value></data>
+    <data name="Buscar" xml:space="preserve"><value>Buscar</value></data>
+    <data name="SinResultados" xml:space="preserve"><value>No se encontraron funkos.</value></data>
+    <data name="Todos" xml:space="preserve"><value>Todos</value></data>
+    <data name="NombreTienda" xml:space="preserve"><value>Tienda Funko</value></data>
+    <data name="FooterJL" xml:space="preserve"><value>Jose Luis El Mejor</value></data>
+</root>

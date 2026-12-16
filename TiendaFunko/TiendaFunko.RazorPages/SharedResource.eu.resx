@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Catalogo" xml:space="preserve"><value>Katalogoa</value></data>
+    <data name="AcercaDe" xml:space="preserve"><value>Honi buruz</value></data>
+    <data name="Idioma" xml:space="preserve"><value>Hizkuntza</value></data>
+    <data name="Carrito" xml:space="preserve"><value>Saskia</value></data>
+    <data name="MiCuenta" xml:space="preserve"><value>Nire kontua</value></data>
+    <data name="MiPerfil" xml:space="preserve"><value>Nire profila</value></data>
+    <data name="IniciarSesion" xml:space="preserve"><value>Saioa hasi</value></data>
+    <data name="Registrarse" xml:space="preserve"><value>Erregistratu</value></data>
+    <data name="CerrarSesion" xml:space="preserve"><value>Saioa itxi</value></data>
+    <data name="NuevoFunko" xml:space="preserve"><value>Funko berria</value></data>
+    <data name="VerDetalles" xml:space="preserve"><value>Xehetasunak ikusi</value></data>
+    <data name="Editar" xml:space="preserve"><value>Editatu</value></data>
+    <data name="Eliminar" xml:space="preserve"><value>Ezabatu</value></data>
+    <data name="Restaurar" xml:space="preserve"><value>Berreskuratu</value></data>
+    <data name="AnadirCarrito" xml:space="preserve"><value>Saskira gehitu</value></data>
+    <data name="BuscarPlaceholder" xml:space="preserve"><value>Izenaren arabera bilatu...</value></data>
+    <data name="Buscar" xml:space="preserve"><value>Bilatu</value></data>
+    <data name="SinResultados" xml:space="preserve"><value>Ez da funkorik aurkitu.</value></data>
+    <data name="Todos" xml:space="preserve"><value>Guztiak</value></data>
+    <data name="NombreTienda" xml:space="preserve"><value>Denda Funko</value></data>
+    <data name="FooterJL" xml:space="preserve"><value>Jose Luis, onena</value></data>
+</root>
