@@ -55,6 +55,7 @@
                         <div class="mb-3">
                             <label asp-for="ImagenFile" class="form-label">Imagen (opcional)</label>
                             <input asp-for="ImagenFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" />
+                            <img id="previewImagen" src="" alt="Vista previa" class="img-thumbnail mt-2 d-none" style="max-height: 140px;" />
                             <div class="form-text">JPG, PNG, GIF o WebP. Máximo 5 MB. Si no subes ninguna se usará la imagen por defecto.</div>
                             <span asp-validation-for="ImagenFile" class="text-danger"></span>
                         </div>

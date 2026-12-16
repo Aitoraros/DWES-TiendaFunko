@@ -3,13 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TiendaFunko.Shared.Dtos.Funkos;
 using TiendaFunko.Shared.Services.Funkos;
-using TiendaFunko.Shared.Storage;
 using TiendaFunko.Shared.Security;
 
 namespace TiendaFunko.Pages.Funkos;
 
 [Authorize(Roles = Roles.Admin)]
-public class EliminarModel(IFunkoService service, IFunkoImageStorage imageStorage) : PageModel
+public class EliminarModel(IFunkoService service) : PageModel
 {
     public ResponseFunkoDto Funko { get; private set; } = null!;
 
@@ -27,12 +26,11 @@ public class EliminarModel(IFunkoService service, IFunkoImageStorage imageStorag
 
     public async Task<IActionResult> OnPostAsync(long id)
     {
-        var funko = await service.GetByIdAsync(id);
+        // Borrado lógico: la imagen se conserva para que el funko pueda restaurarse intacto.
         var eliminado = await service.DeleteAsync(id);
 
-        if (eliminado.IsSuccess && funko.IsSuccess)
+        if (eliminado.IsSuccess)
         {
-            imageStorage.Delete(funko.Value.Imagen);
             TempData["Mensaje"] = "Funko eliminado correctamente.";
         }
 

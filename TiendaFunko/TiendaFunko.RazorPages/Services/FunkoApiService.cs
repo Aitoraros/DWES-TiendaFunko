@@ -153,6 +153,42 @@ public class FunkoApiService(HttpClient http) : IFunkoService
         return UnitResult.Failure<DomainError>(error);
     }
 
+    public async Task<Result<IReadOnlyList<ResponseFunkoDto>, DomainError>> GetDeletedAsync()
+    {
+        var sent = await SendAsync(() => http.GetAsync("api/funko/eliminados"));
+        if (sent.IsFailure)
+        {
+            return Result.Failure<IReadOnlyList<ResponseFunkoDto>, DomainError>(sent.Error);
+        }
+
+        var response = sent.Value;
+        if (!response.IsSuccessStatusCode)
+        {
+            return await ToErrorAsync<IReadOnlyList<ResponseFunkoDto>>(response);
+        }
+
+        var funkos = await response.Content.ReadFromJsonAsync<List<ResponseFunkoDto>>(JsonOptions);
+        return Result.Success<IReadOnlyList<ResponseFunkoDto>, DomainError>(funkos ?? []);
+    }
+
+    public async Task<UnitResult<DomainError>> RestoreAsync(long id)
+    {
+        var sent = await SendAsync(() => http.PostAsync($"api/funko/{id}/restaurar", null));
+        if (sent.IsFailure)
+        {
+            return UnitResult.Failure<DomainError>(sent.Error);
+        }
+
+        var response = sent.Value;
+        if (response.StatusCode == HttpStatusCode.NoContent)
+        {
+            return UnitResult.Success<DomainError>();
+        }
+
+        var error = await ReadErrorAsync(response, id.ToString());
+        return UnitResult.Failure<DomainError>(error);
+    }
+
     /// <summary>
     /// Ejecuta la petición HTTP y traduce los fallos de conexión
     /// (API caída, timeout, etc.) a un DomainError en lugar de lanzar excepción.

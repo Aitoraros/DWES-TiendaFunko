@@ -1,0 +1,67 @@
+@page "/funkos/restaurar"
+@model RestaurarModel
+@{
+    ViewData["Title"] = "Restaurar Funkos";
+}
+
+<div class="funko-page">
+    <div class="funko-header text-center mb-4">
+        <h1 class="funko-titulo">Funkos eliminados</h1>
+        <p class="funko-num">
+            @(Model.FunkosEliminados.Count == 0
+                ? "No hay funkos eliminados."
+                : $"{Model.FunkosEliminados.Count} funko(s) eliminado(s)")
+        </p>
+    </div>
+
+    @if (TempData["Mensaje"] is string mensaje) {
+        <div class="alert alert-success text-center" role="alert">@mensaje</div>
+    }
+
+    @if (TempData["Error"] is string error) {
+        <div class="alert alert-danger text-center" role="alert">@error</div>
+    }
+
+    <div class="text-center mb-4">
+        <a asp-page="/Funkos/Index" class="btn btn-outline-secondary">← Volver al catálogo</a>
+    </div>
+
+    @if (Model.FunkosEliminados.Count == 0)
+    {
+        <div class="texto-blanco funko-vacio text-center py-5">
+            <div class="funko-vacio-icono">🗑️</div>
+            <p class="mt-3 mb-0">No hay funkos eliminados.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 justify-content-center">
+            @foreach (var funko in Model.FunkosEliminados)
+            {
+                <div class="col d-flex">
+                    <div class="card funko-card w-100 opacity-75">
+                        <div class="funko-card-img-wrapper">
+                            <img src="@funko.Imagen" alt="@funko.Nombre" class="funko-card-img" loading="lazy" />
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title funko-card-titulo">@funko.Nombre</h5>
+                            <span class="badge text-bg-secondary align-self-start mb-2">
+                                @funko.ResponseCategoria.Nombre
+                            </span>
+                            <div class="mt-auto">
+                                <span class="funko-card-precio">@funko.Precio.ToString("N2") €</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <form method="post" asp-page-handler="Restaurar">
+                                <input type="hidden" name="id" value="@funko.Id" />
+                                <button type="submit" class="btn btn-warning btn-sm w-100"
+                                        data-testid="restaurar-@funko.Id">↩ Restaurar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

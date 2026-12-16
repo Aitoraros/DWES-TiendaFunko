@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TiendaFunko.Shared.Dtos.Funkos;
@@ -17,16 +16,31 @@ namespace TiendaFunko.Pages.Carrito;
 /// </summary>
 /// <param name="carrito">Carrito en sesión.</param>
 /// <param name="servicio">Catálogo: sirve para mirar si el funko existe antes de añadirlo.</param>
-[Authorize(Roles = Roles.User)]
 public class IndexModel(ICartService carrito, IFunkoService servicio) : PageModel
 {
     /// <summary>Líneas que hay ahora en la sesión.</summary>
     public IReadOnlyList<CartLine> Lineas { get; private set; } = [];
 
+    /// <summary>True si quien mira no tiene rol de usuario (anónimo o admin): la página le pide iniciar sesión.</summary>
+    public bool RequiereLogin { get; private set; }
+
     /// <summary>
-    /// Pinta el carrito con las líneas de la sesión.
+    /// Pinta el carrito con las líneas de la sesión. El anónimo puede entrar
+    /// (sin [Authorize]) pero no ve líneas: la vista le muestra el aviso de login.
     /// </summary>
-    public void OnGet() => Lineas = carrito.GetLines();
+    public void OnGet()
+    {
+        RequiereLogin = !User.IsInRole(Roles.User);
+        Lineas = RequiereLogin ? [] : carrito.GetLines();
+    }
+
+    /// <summary>Solo el rol User puede tocar el carrito; el resto vuelve a la página con aviso.</summary>
+    private IActionResult? ExigirUsuario()
+    {
+        if (User.IsInRole(Roles.User)) return null;
+        TempData["Error"] = "Inicia sesión para usar el carrito.";
+        return RedirectToPage();
+    }
 
     /// <summary>
     /// Añade una unidad del funko. En el formulario solo viaja el identificador:
@@ -38,6 +52,8 @@ public class IndexModel(ICartService carrito, IFunkoService servicio) : PageMode
     /// <returns>Redirect a la página de origen con el aviso en TempData.</returns>
     public async Task<IActionResult> OnPostAnadirAsync(long id, string? returnUrl)
     {
+        if (ExigirUsuario() is { } noAutorizado) return noAutorizado;
+
         var destino = string.IsNullOrWhiteSpace(returnUrl) ? "/funkos" : returnUrl;
 
         var result = await servicio.GetByIdAsync(id);
@@ -70,6 +86,8 @@ public class IndexModel(ICartService carrito, IFunkoService servicio) : PageMode
     /// <returns>Redirect al carrito con el resumen en TempData.</returns>
     public async Task<IActionResult> OnPostComprarAsync()
     {
+        if (ExigirUsuario() is { } noAutorizado) return noAutorizado;
+
         var lineas = carrito.GetLines();
         var compradas = 0;
         var fallos = new List<string>();
@@ -128,6 +146,8 @@ public class IndexModel(ICartService carrito, IFunkoService servicio) : PageMode
     /// <returns>Redirect al carrito con el aviso en TempData.</returns>
     public IActionResult OnPostQuitarAsync(long id)
     {
+        if (ExigirUsuario() is { } noAutorizado) return noAutorizado;
+
         var quitada = carrito.Remove(id);
 
         TempData[quitada ? "Mensaje" : "Error"] = quitada
@@ -143,6 +163,8 @@ public class IndexModel(ICartService carrito, IFunkoService servicio) : PageMode
     /// <returns>Redirect al carrito con el aviso en TempData.</returns>
     public IActionResult OnPostVaciarAsync()
     {
+        if (ExigirUsuario() is { } noAutorizado) return noAutorizado;
+
         carrito.Clear();
         TempData["Mensaje"] = "Carrito vaciado";
         return RedirectToPage();

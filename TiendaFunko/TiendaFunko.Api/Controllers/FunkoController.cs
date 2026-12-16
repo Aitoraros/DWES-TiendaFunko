@@ -87,6 +87,34 @@ public class FunkoController(IFunkoService funkoService) : ControllerBase
     }
 
     /// <summary>
+    /// Obtiene la lista de Funkos eliminados (borrado lógico) del catálogo.
+    /// </summary>
+    [HttpGet("eliminados")]
+    [ProducesResponseType(typeof(IReadOnlyList<ResponseFunkoDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetDeleted()
+    {
+        var result = await funkoService.GetDeletedAsync();
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : result.Error.ToHttpResult();
+    }
+
+    /// <summary>
+    /// Restaura un Funko eliminado: vuelve al catálogo conservando su stock (1 si estaba a 0).
+    /// </summary>
+    /// <param name="id">Identificador del Funko a restaurar</param>
+    [HttpPost("{id:long}/restaurar")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Restore(long id)
+    {
+        var result = await funkoService.RestoreAsync(id);
+        return result.IsSuccess
+            ? NoContent()
+            : result.Error.ToHttpResult();
+    }
+
+    /// <summary>
     /// Elimina (borrado lógico) un Funko del catálogo.
     /// </summary>
     /// <param name="id">Identificador del Funko a eliminar</param>

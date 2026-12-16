@@ -209,4 +209,40 @@ public class FunkoService(
         logger.LogInformation("Funko {Id} borrado", id);
         return UnitResult.Success<DomainError>();
     }
+
+    public async Task<Result<IReadOnlyList<ResponseFunkoDto>, DomainError>> GetDeletedAsync() {
+        logger.LogInformation("Obteniendo funkos eliminados");
+
+        var funkos = await funkoRepository.GetDeletedAsync();
+
+        var proveedores = (await proveedorRepository.GetAllAsync())
+            .ToDictionary(p => p.Id.ToString());
+
+        var respuesta = new List<ResponseFunkoDto>(funkos.Count);
+        foreach (var funko in funkos) {
+            if (!proveedores.TryGetValue(funko.ProveedorId, out var proveedor)) {
+                logger.LogWarning("El proveedor {ProveedorId} del funko eliminado {Id} no existe, se omite", funko.ProveedorId, funko.Id);
+                continue;
+            }
+
+            respuesta.Add(funko.ToResponseDto(proveedor));
+        }
+
+        return Result.Success<IReadOnlyList<ResponseFunkoDto>, DomainError>(respuesta);
+    }
+
+    public async Task<UnitResult<DomainError>> RestoreAsync(long id) {
+        logger.LogInformation("Restaurando funko {Id}", id);
+
+        var restaurado = await funkoRepository.RestoreAsync(id);
+        if (restaurado is null) {
+            logger.LogWarning("Funko {Id} no encontrado o no estaba eliminado al restaurar", id);
+            return UnitResult.Failure<DomainError>(ModelErrors.NotFound(id.ToString()));
+        }
+
+        await cache.RemoveAsync(CacheKey(id));
+
+        logger.LogInformation("Funko {Id} restaurado", id);
+        return UnitResult.Success<DomainError>();
+    }
 }

@@ -85,4 +85,30 @@ public sealed class FunkosRepository(AppDbContext context) : IFunkosRepository
         await context.SaveChangesAsync();
         return true;
     }
+
+    public async Task<IReadOnlyList<Funko>> GetDeletedAsync() =>
+        await context.Funkos
+            .AsNoTracking()
+            .IgnoreQueryFilters()
+            .Include(f => f.Categoria)
+            .Where(f => f.IsDeleted)
+            .OrderByDescending(f => f.DeletedAt)
+            .ToListAsync();
+
+    public async Task<Funko?> RestoreAsync(long id)
+    {
+        var funko = await context.Funkos
+            .IgnoreQueryFilters()
+            .Include(f => f.Categoria)
+            .FirstOrDefaultAsync(f => f.Id == id && f.IsDeleted);
+        if (funko is null) return null;
+
+        funko.IsDeleted = false;
+        funko.DeletedAt = null;
+        // conserva el stock que tenía; solo se repone a 1 si estaba a 0
+        if (funko.Stock <= 0) funko.Stock = 1;
+        funko.UpdatedAt = DateTime.UtcNow;
+        await context.SaveChangesAsync();
+        return funko;
+    }
 }
