@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
@@ -33,4 +33,10 @@
     <data name="Todos" xml:space="preserve"><value>Guztiak</value></data>
     <data name="NombreTienda" xml:space="preserve"><value>Denda Funko</value></data>
     <data name="FooterJL" xml:space="preserve"><value>Jose Luis, onena</value></data>
+    <data name="Anime" xml:space="preserve"><value>Animea</value></data>
+    <data name="Videojuegos" xml:space="preserve"><value>Bideojokoak</value></data>
+    <data name="Famosos" xml:space="preserve"><value>Ospeak</value></data>
+    <data name="Deportes" xml:space="preserve"><value>Kirolak</value></data>
+    <data name="Superhéroes" xml:space="preserve"><value>Superheroiak</value></data>
+    <data name="Películas y Series" xml:space="preserve"><value>Filmak eta serieak</value></data>
 </root>
