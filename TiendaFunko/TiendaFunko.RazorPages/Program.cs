@@ -2,6 +2,7 @@ using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TiendaFunko.Infrastructures;
+using TiendaFunko.Identity;
 using TiendaFunko.Services;
 using TiendaFunko.Shared.Entity;
 using TiendaFunko.Shared.Infrastructures;
@@ -37,7 +38,8 @@ builder.Services.AddIdentity<AppUser, IdentityRole<long>>(options => {
         options.User.RequireUniqueEmail = true;
     })
     .AddEntityFrameworkStores<AppDbContext>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddErrorDescriber<SpanishIdentityErrorDescriber>();
 
 // Validar el security stamp en cada petición: si el stamp cambia
 // (por ejemplo al rotarlo en el arranque) la cookie queda invalidada al momento.
